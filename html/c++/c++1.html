@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة لغة C++ للأطفال - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+            --success-color: #48BB78;
+            --error-color: #F56565;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        
+        /* محتوى الصفحة */
+        .course-page {
+            padding: 30px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .course-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .course-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .course-level {
+            padding: 6px 12px;
+            border-radius: 20px;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .course-rating i {
+            color: var(--accent-color);
+        }
+        
+        .enroll-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .enroll-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* محتوى الدورة */
+        .course-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+        
+        .course-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #718096;
+        }
+        
+        .course-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        /* محتوى الدورة */
+        .course-tabs {
+            display: flex;
+            border-bottom: 1px solid #E2E8F0;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #718096;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-color);
+        }
+        
+        .tab-btn.active::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* محتوى الدروس */
+        .lessons-list {
+            margin-bottom: 30px;
+        }
+        
+        .lesson {
+            padding: 20px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .lesson:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .lesson-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .lesson-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(108, 77, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+        
+        .lesson-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .lesson-duration {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+        
+        .lesson-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-locked {
+            background-color: #FEEBC8;
+            color: #9C4221;
+        }
+        
+        .status-completed {
+            background-color: #C6F6D5;
+            color: #22543D;
+        }
+        
+        .status-next {
+            background-color: #BEE3F8;
+            color: #2C5282;
+        }
+        
+        /* محرر الأكواد */
+        .code-editor-container {
+            margin-top: 30px;
+        }
+        
+        .editor-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .editor-title i {
+            color: var(--primary-color);
+        }
+        
+        .code-editor {
+            background-color: var(--dark-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .code-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .code-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .code-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .code-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .code-area {
+            width: 100%;
+            min-height: 200px;
+            background-color: #2D3748;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            resize: vertical;
+        }
+        
+        .run-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .run-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .output-container {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .output-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .output-title i {
+            color: var(--primary-color);
+        }
+        
+        .output-content {
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 5px;
+            padding: 15px;
+            min-height: 50px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        
+        /* اللوحة الجانبية */
+        .course-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .instructor-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructor-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructor-title i {
+            color: var(--primary-color);
+        }
+        
+        .instructor-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .instructor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .instructor-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .instructor-bio {
+            color: #718096;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .course-details-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .details-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .details-title i {
+            color: var(--primary-color);
+        }
+        
+        .details-list {
+            list-style: none;
+        }
+        
+        .details-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .details-list i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* التذييل */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 5% 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #CBD5E0;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .course-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            
+            .nav-links {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px 15px;
+            }
+            
+            .user-menu {
+                margin-top: 15px;
+            }
+            
+            .course-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .course-meta {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .enroll-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .course-page {
+                padding: 20px 3%;
+            }
+            
+            .course-content, .instructor-card, .course-details-card {
+                padding: 20px;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .lesson {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .lesson-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>Code Academy</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="/html/home.html">الرئيسية</a></li>
+                <li><a href="/html/corses.html">الدورات</a></li>
+                <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+                <li><a href="/html/project.html">المشاريع</a></li>
+                <li><a href="/html/info.html">عن المنصة</a></li>
+            </ul>
+            
+            <div class="user-menu">
+                <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+            </div>
+        </nav>
+    </header>
+    
+    <!-- محتوى الصفحة -->
+    <main class="course-page">
+        <div class="course-header">
+            <div>
+                <h1 class="course-title">تعلم لغة C++ للأطفال</h1>
+                <div class="course-meta">
+                    <span class="course-level">مبتدئ</span>
+                    <div class="course-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>4.7 (120 تقييم)</span>
+                    </div>
+                </div>
+            </div>
+            <button class="enroll-btn">سجل في الدورة <i class="fas fa-arrow-left"></i></button>
+        </div>
+        
+        <div class="course-container">
+            <div class="course-content">
+                <img src="https://i.imgur.com/7X9QY7r.jpg" alt="دورة لغة C++ للأطفال" class="course-image">
+                
+                <p class="course-description">
+                    هذه الدورة مصممة خصيصًا للأطفال لتعلم أساسيات لغة C++ بطريقة سهلة وممتعة. من خلال سلسلة من الدروس التفاعلية والتطبيقات العملية، سيتعلم الأطفال كيفية كتابة برامج بسيطة وفهم المفاهيم الأساسية في البرمجة. الدورة مناسبة للمبتدئين ولا تتطلب أي خبرة سابقة في البرمجة.
+                </p>
+                
+                <div class="course-tabs">
+                    <button class="tab-btn active" data-tab="lessons">الدروس</button>
+                    <button class="tab-btn" data-tab="overview">نظرة عامة</button>
+                    <button class="tab-btn" data-tab="projects">المشاريع</button>
+                </div>
+                
+                <div class="tab-content active" id="lessons">
+                    <div class="lessons-list">
+                        <a href="c++_info.html">
+                        <div class="lesson">
+                            <div class="lesson-info">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div>
+                                    <h3 class="lesson-title">مقدمة إلى لغة C++</h3>
+                                    <p class="lesson-duration">15 دقيقة</p>
+                                </div>
+                            </div>
+                            <span class="lesson-status status-completed">مكتمل</span>
+                        </div>
+                        </a>
+                        <a href="c++_pr1.html">
+                        <div class="lesson">
+                            <div class="lesson-info">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div>
+                                    <h3 class="lesson-title">كتابة أول برنامج</h3>
+                                    <p class="lesson-duration">20 دقيقة</p>
+                                </div>
+                            </div>
+                            <span class="lesson-status status-next">التالي</span>
+                        </div>
+                        </a>
+                        <a href="c++_pr2.html" style="text-decoration: none;">
+                        <div class="lesson">
+                            <div class="lesson-info">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div>
+                                    <h3 class="lesson-title">المتغيرات وأنواع البيانات</h3>
+                                    <p class="lesson-duration">25 دقيقة</p>
+                                </div>
+                            </div>
+                            <span class="lesson-status status-locked">مقفل</span>
+                        </div>
+                        </a>
+                  <a href="c++_cond.html" style="text-decoration: none;">      
+                        <div class="lesson">
+                            <div class="lesson-info">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div>
+                                    <h3 class="lesson-title">الجمل الشرطية</h3>
+                                    <p class="lesson-duration">30 دقيقة</p>
+                                </div>
+                            </div>
+                            <span class="lesson-status status-locked">مقفل</span>
+                        </div>
+                  </a>
+                  <a style="text-decoration: none;" href="c++_loop.html">
+                        <div class="lesson">
+                            <div class="lesson-info">
+                                <div class="lesson-icon">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div>
+                                    <h3 class="lesson-title">الحلقات التكرارية</h3>
+                                    <p class="lesson-duration">35 دقيقة</p>
+                                </div>
+                            </div>
+                            <span class="lesson-status status-locked">مقفل</span>
+                        </div>
+                  </a>
+                    </div>
+                    
+                    <div class="code-editor-container">
+                        <h3 class="editor-title"><i class="fas fa-laptop-code"></i> جرب بنفسك</h3>
+                        <p style="margin-bottom: 15px; color: #718096;">استخدم المحرر أدناه لتجربة كتابة كود C++ وتشغيله مباشرة:</p>
+                        
+                        <div class="code-editor">
+                            <div class="code-toolbar">
+                                <div class="code-actions">
+                                    <button class="code-btn"><i class="fas fa-redo"></i></button>
+                                    <button class="code-btn"><i class="fas fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <textarea class="code-area" placeholder="اكتب الكود الخاص بك هنا...">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout << "مرحبًا بالعالم!" << endl;
+    return 0;
+}</textarea>
+                            <button class="run-btn">تشغيل الكود <i class="fas fa-play"></i></button>
+                        </div>
+                        
+                        <div class="output-container">
+                            <h4 class="output-title"><i class="fas fa-terminal"></i> الناتج</h4>
+                            <div class="output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="overview">
+                    <h3 style="margin-bottom: 15px;">ماذا ستتعلم في هذه الدورة؟</h3>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #718096; line-height: 1.8; margin-bottom: 20px;">
+                        <li>أساسيات لغة C++ وكيفية كتابة برامج بسيطة</li>
+                        <li>استخدام المتغيرات وأنواع البيانات المختلفة</li>
+                        <li>التعامل مع الجمل الشرطية لاتخاذ القرارات</li>
+                        <li>استخدام الحلقات التكرارية لتكرار الأوامر</li>
+                        <li>كيفية كتابة واستخدام الدوال</li>
+                        <li>مقدمة عن البرمجة الكائنية التوجه (OOP)</li>
+                    </ul>
+                    
+                    <h3 style="margin-bottom: 15px;">متطلبات الدورة</h3>
+                    <ul style="list-style-type: disc; padding-right: 20px; color: #718096; line-height: 1.8;">
+                        <li>جهاز كمبيوتر يعمل بنظام Windows أو Mac</li>
+                        <li>اتصال بالإنترنت</li>
+                        <li>برنامج Visual Studio Code أو أي محرر نصوص</li>
+                        <li>لا توجد خبرة سابقة مطلوبة في البرمجة</li>
+                    </ul>
+                </div>
+                
+                <div class="tab-content" id="projects">
+                    <h3 style="margin-bottom: 15px;">المشاريع التي ستنفذها</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                        <div style="background-color: white; border-radius: 10px; padding: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                            <h4 style="margin-bottom: 10px;">آلة حاسبة بسيطة</h4>
+                            <p style="color: #718096; font-size: 0.9rem;">برنامج يقوم بالعمليات الحسابية الأساسية مثل الجمع والطرح والضرب والقسمة.</p>
+                        </div>
+                        
+                        <div style="background-color: white; border-radius: 10px; padding: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                            <h4 style="margin-bottom: 10px;">لعبة تخمين الرقم</h4>
+                            <p style="color: #718096; font-size: 0.9rem;">لعبة يقوم فيها الكمبيوتر باختيار رقم عشوائي ويحاول اللاعب تخمينه.</p>
+                        </div>
+                        
+                        <div style="background-color: white; border-radius: 10px; padding: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                            <h4 style="margin-bottom: 10px;">قائمة المهام</h4>
+                            <p style="color: #718096; font-size: 0.9rem;">برنامج لإدارة المهام اليومية بإضافة وحذف وعرض المهام.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-sidebar">
+                <div class="instructor-card">
+                    <h3 class="instructor-title"><i class="fas fa-chalkboard-teacher"></i> المدرب</h3>
+                    <div class="instructor-info">
+                        <img src="https://i.imgur.com/JqYeYnR.png" alt="صورة المدرب" class="instructor-avatar">
+                        <div>
+                            <h4 class="instructor-name">أحمد محمد</h4>
+                            <p class="instructor-bio">مطور برمجيات بخبرة 8 سنوات في تعليم البرمجة للأطفال، متخصص في لغات C++ وPython.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-details-card">
+                    <h3 class="details-title"><i class="fas fa-info-circle"></i> تفاصيل الدورة</h3>
+                    <ul class="details-list">
+                        <li><i class="fas fa-clock"></i> المدة: 6 ساعات</li>
+                        <li><i class="fas fa-video"></i> 25 درس فيديو</li>
+                        <li><i class="fas fa-tasks"></i> 10 تمارين تطبيقية</li>
+                        <li><i class="fas fa-project-diagram"></i> 3 مشاريع عملية</li>
+                        <li><i class="fas fa-certificate"></i> شهادة إتمام</li>
+                        <li><i class="fas fa-language"></i> اللغة: العربية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Code Academy</h3>
+                <p>منصة تعليمية ممتعة لتعليم البرمجة للأطفال بطريقة تفاعلية وجذابة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="corses.html">الدورات</a></li>
+                    <li><a href="game.html"> الألعاب التعليمية</a></li>
+                    <li><a href="project.html">المشاريع</a></li>
+                    <li><a href="info.html">عن المنصة</a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@codeacademy.com</li>
+                    <li><i class="fas fa-phone"></i> +963 12 345 6789</li>
+                    <li><i class="fas fa-map-marker-alt"></i> دمشق, سوريا</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Code Academy. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // تبديل تبويبات الدورة
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // إزالة النشاط من جميع الأزرار والمحتويات
+                tabBtns.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // إضافة النشاط للزر والمحتوى المحدد
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // تشغيل الكود
+        document.querySelector('.run-btn').addEventListener('click', function() {
+            const outputContainer = document.querySelector('.output-container');
+            const outputContent = document.querySelector('.output-content');
+            const code = document.querySelector('.code-area').value;
+            
+            // إظهار قسم الناتج
+            outputContainer.style.display = 'block';
+            
+            // محاكاة تشغيل كود C++
+            if (code.includes('cout') && code.includes('مرحبًا')) {
+                outputContent.textContent = "مرحبًا بالعالم!";
+            } else if (code.trim() === '') {
+                outputContent.textContent = "لا يوجد كود لتشغيله. يرجى كتابة بعض الأكواد أولاً.";
+            } else {
+                outputContent.textContent = "تم تشغيل الكود بنجاح!\n" + code;
+            }
+        });
+        
+        // نسخ الكود
+        document.querySelector('.fa-copy').closest('.code-btn').addEventListener('click', function() {
+            const codeArea = document.querySelector('.code-area');
+            codeArea.select();
+            document.execCommand('copy');
+            
+            // تغيير الأيقونة مؤقتًا للإشارة إلى النسخ
+            const icon = this.querySelector('i');
+            icon.classList.remove('fa-copy');
+            icon.classList.add('fa-check');
+            
+            setTimeout(() => {
+                icon.classList.remove('fa-check');
+                icon.classList.add('fa-copy');
+            }, 2000);
+        });
+        
+        // إعادة تعيين الكود
+        document.querySelector('.fa-redo').closest('.code-btn').addEventListener('click', function() {
+            document.querySelector('.code-area').value = `#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout << "مرحبًا بالعالم!" << endl;
+    return 0;
+}`;
+            
+            document.querySelector('.output-container').style.display = 'none';
+        });
+        
+        // تأثير التمرير للعناصر
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.lesson, .code-editor-container, .instructor-card, .course-details-card').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

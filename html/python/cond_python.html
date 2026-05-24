@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجمل الشرطية في Python - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .code-block {
+            background-color: #2D3748;
+            color: #F7FAFC;
+            border-radius: 5px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        
+        .code-comment {
+            color: #A0AEC0;
+            font-style: italic;
+        }
+        
+        .code-keyword {
+            color: #F687B3;
+            font-weight: bold;
+        }
+        
+        .code-string {
+            color: #68D391;
+        }
+        
+        .code-function {
+            color: #63B3ED;
+        }
+        
+        .code-number {
+            color: #F6AD55;
+        }
+        
+        .note {
+            background-color: #E3F2FD;
+            border-right: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .game-container {
+            background-color: #F0FFF4;
+            border: 1px solid #C6F6D5;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .game-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .game-description {
+            margin-bottom: 25px;
+        }
+        
+        .game-input {
+            padding: 10px 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 80%;
+            max-width: 400px;
+            margin-bottom: 15px;
+        }
+        
+        .game-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .game-btn:hover {
+            background-color: #2a5f8a;
+        }
+        
+        .game-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .game-code {
+            background-color: #2D3748;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: left;
+            display: none;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>Code Academy</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="/html/home.html">الرئيسية</a></li>
+            <li><a href="/html/corses.html">الدورات</a></li>
+            <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+            <li><a href="/html/project.html">المشاريع</a></li>
+            <li><a href="/html/info.html">عن المنصة</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+        </div>
+    </nav>
+</header>s
+    <div class="container">
+        <div class="header">
+            <h1>الجمل الشرطية في Python</h1>
+            <p>تعلم كيفية اتخاذ القرارات في برامجك باستخدام if و else و elif</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>الجملة الشرطية if</h2>
+            <p>تستخدم <code>if</code> لتنفيذ كود معين إذا تحقق شرط ما.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># مثال بسيط على if</span><br>
+                age = 15<br>
+                <br>
+                <span class="code-keyword">if</span> age >= 13:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"يمكنك إنشاء حساب على المنصة"</span>)
+            </div>
+            
+            <h3>ملاحظات مهمة:</h3>
+            <ul>
+                <li>يجب وضع النقطتين <code>:</code> بعد الشرط</li>
+                <li>المسافة البادئة (indentation) مهمة جداً في بايثون</li>
+                <li>الكود الذي يتبع <code>if</code> يجب أن يكون متداخلاً</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>الجملة الشرطية if-else</h2>
+            <p>تستخدم <code>else</code> لتنفيذ كود عندما لا يتحقق شرط <code>if</code>.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># مثال على if-else</span><br>
+                password = <span class="code-string">"1234"</span><br>
+                user_input = <span class="code-string">"12345"</span><br>
+                <br>
+                <span class="code-keyword">if</span> user_input == password:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"كلمة السر صحيحة"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"كلمة السر خاطئة"</span>)
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>الجملة الشرطية if-elif-else</h2>
+            <p>تستخدم <code>elif</code> (اختصار لـ else if) لفحص شروط متعددة.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># مثال على if-elif-else</span><br>
+                grade = 85<br>
+                <br>
+                <span class="code-keyword">if</span> grade >= 90:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"ممتاز"</span>)<br>
+                <span class="code-keyword">elif</span> grade >= 80:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"جيد جداً"</span>)<br>
+                <span class="code-keyword">elif</span> grade >= 70:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"جيد"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"يحتاج تحسين"</span>)
+            </div>
+            
+            <div class="note">
+                <h3>نصيحة مهمة:</h3>
+                <p>بايثون تتوقف عن فحص الشروط بمجرد العثور على شرط صحيح. لذا يجب ترتيب الشروط من الأكثر تحديداً إلى الأقل تحديداً.</p>
+            </div>
+        </div>
+        
+        <div class="game-container">
+            <h2 class="game-title">لعبة تخمين العدد</h2>
+            <p class="game-description">سأختار عدداً عشوائياً بين 1 و 10، حاول تخمينه!</p>
+            
+            <input type="number" id="guessInput" class="game-input" placeholder="أدخل تخمينك (1-10)" min="1" max="10">
+            <button onclick="checkGuess()" class="game-btn">تحقق من التخمين</button>
+            
+            <div id="gameResult" class="game-result"></div>
+            
+            <div id="gameCode" class="game-code">
+                <h3>الكود المستخدم في اللعبة:</h3>
+                <div class="code-block">
+                    <span class="code-keyword">import</span> random<br>
+                    <br>
+                    <span class="code-comment"># توليد عدد عشوائي بين 1 و 10</span><br>
+                    secret_number = random.randint(1, 10)<br>
+                    <br>
+                    <span class="code-comment"># الحصول على تخمين المستخدم</span><br>
+                    guess = int(input(<span class="code-string">"أدخل تخمينك (1-10): "</span>))<br>
+                    <br>
+                    <span class="code-comment"># التحقق من التخمين</span><br>
+                    <span class="code-keyword">if</span> guess == secret_number:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"مبروك! لقد خمنت العدد الصحيح!"</span>)<br>
+                    <span class="code-keyword">elif</span> guess < secret_number:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"العدد أكبر من ذلك"</span>)<br>
+                    <span class="code-keyword">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"العدد أصغر من ذلك"</span>)
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>الشروط المتداخلة</h2>
+            <p>يمكنك وضع شروط داخل شروط لاتخاذ قرارات أكثر تعقيداً.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># مثال على الشروط المتداخلة</span><br>
+                age = 15<br>
+                has_permission = <span class="code-keyword">True</span><br>
+                <br>
+                <span class="code-keyword">if</span> age >= 13:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> has_permission:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"يمكنك التسجيل في المسابقة"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"تحتاج إلى إذن ولي الأمر"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"العمر غير مناسب للمسابقة"</span>)
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>المشغل الشرطي الثلاثي</h2>
+            <p>طريقة مختصرة لكتابة جمل if-else بسيطة في سطر واحد.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># الصيغة: [القيمة إذا الشرط صحيح] if [شرط] else [القيمة إذا الشرط خاطئ]</span><br>
+                age = 15<br>
+                status = <span class="code-string">"مراهق"</span> <span class="code-keyword">if</span> age >= 13 <span class="code-keyword">else</span> <span class="code-string">"طفل"</span><br>
+                print(status)  <span class="code-comment"># سيطبع "مراهق"</span>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>تحدي الجمل الشرطية</h2>
+            <p>حاول حل التمارين التالية:</p>
+            
+            <ol>
+                <li>اكتب برنامج يتحقق إذا كان العدد زوجياً أو فردياً</li>
+                <li>اكتب برنامج يحول الدرجة من 100 إلى تقدير (A, B, C, D, F)</li>
+                <li>أنشئ آلة حاسبة بسيطة تطلب من المستخدم إدخال عددين وعملية (+, -, *, /) ثم تطبع النتيجة</li>
+            </ol>
+            
+            <div class="note">
+                <h3>الحلول المقترحة:</h3>
+                <div class="code-block">
+                    <span class="code-comment"># التمرين 1: التحقق من زوجية العدد</span><br>
+                    num = 7<br>
+                    <span class="code-keyword">if</span> num % 2 == 0:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"العدد زوجي"</span>)<br>
+                    <span class="code-keyword">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"العدد فردي"</span>)<br>
+                    <br>
+                    <span class="code-comment"># التمرين 2: تحويل الدرجة إلى تقدير</span><br>
+                    grade = 85<br>
+                    <span class="code-keyword">if</span> grade >= 90:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"A"</span>)<br>
+                    <span class="code-keyword">elif</span> grade >= 80:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"B"</span>)<br>
+                    <span class="code-keyword">elif</span> grade >= 70:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"C"</span>)<br>
+                    <span class="code-keyword">elif</span> grade >= 60:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"D"</span>)<br>
+                    <span class="code-keyword">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"F"</span>)<br>
+                    <br>
+                    <span class="code-comment"># التمرين 3: آلة حاسبة بسيطة</span><br>
+                    num1 = float(input(<span class="code-string">"أدخل العدد الأول: "</span>))<br>
+                    num2 = float(input(<span class="code-string">"أدخل العدد الثاني: "</span>))<br>
+                    operation = input(<span class="code-string">"أدخل العملية (+, -, *, /): "</span>)<br>
+                    <br>
+                    <span class="code-keyword">if</span> operation == <span class="code-string">"+"</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(num1 + num2)<br>
+                    <span class="code-keyword">elif</span> operation == <span class="code-string">"-"</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(num1 - num2)<br>
+                    <span class="code-keyword">elif</span> operation == <span class="code-string">"*"</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(num1 * num2)<br>
+                    <span class="code-keyword">elif</span> operation == <span class="code-string">"/"</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(num1 / num2)<br>
+                    <span class="code-keyword">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"عملية غير صالحة"</span>)
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Code Academy - جميع الحقوق محفوظة</p>
+        <p><a href="loop_python.html" style="color: var(--secondary-color);">الانتقال إلى درس الحلقات التكرارية →</a></p>
+        <p><a href="var_python.html" style="color: var(--secondary-color);">العودة إلى درس المتغيرات →</a></p>
+    </footer>
+    
+    <script>
+        // لعبة تخمين العدد
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+        let attempts = 0;
+        
+        function checkGuess() {
+            const guessInput = document.getElementById('guessInput');
+            const gameResult = document.getElementById('gameResult');
+            const gameCode = document.getElementById('gameCode');
+            const guess = parseInt(guessInput.value);
+            
+            if (isNaN(guess) || guess < 1 || guess > 10) {
+                gameResult.innerHTML = "الرجاء إدخال عدد بين 1 و 10";
+                gameResult.style.display = "block";
+                return;
+            }
+            
+            attempts++;
+            
+            if (guess === secretNumber) {
+                gameResult.innerHTML = `مبروك! لقد خمنت العدد الصحيح (${secretNumber}) في ${attempts} محاولة!`;
+                gameResult.style.backgroundColor = "#E8F5E9";
+                gameCode.style.display = "block";
+            } else if (guess < secretNumber) {
+                gameResult.innerHTML = "العدد أكبر من ذلك! حاول مرة أخرى";
+                gameResult.style.backgroundColor = "#FFF3E0";
+            } else {
+                gameResult.innerHTML = "العدد أصغر من ذلك! حاول مرة أخرى";
+                gameResult.style.backgroundColor = "#FFF3E0";
+            }
+            
+            gameResult.style.display = "block";
+        }
+    </script>
+</body>
+</html>

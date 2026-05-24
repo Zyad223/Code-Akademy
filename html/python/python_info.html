@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقدمة إلى لغة Python - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul, ol {
+            margin-bottom: 20px;
+            padding-right: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .code-block {
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .note {
+            background-color: #E3F2FD;
+            border-right: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .example {
+            background-color: #E8F5E9;
+            border-right: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .try-it {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .try-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .try-btn:hover {
+            background-color: #2a5f8a;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+     <header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>Code Academy</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="/html/home.html">الرئيسية</a></li>
+            <li><a href="/html/corses.html">الدورات</a></li>
+            <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+            <li><a href="/html/project.html">المشاريع</a></li>
+            <li><a href="/html/info.html">عن المنصة</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+        </div>
+    </nav>
+</header>
+    <div class="container">
+        <div class="header">
+            <h1>مقدمة إلى لغة Python</h1>
+            <p>لغة برمجة قوية وسهلة التعلم، مثالية للمبتدئين والمحترفين على حد سواء</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>ما هي لغة Python؟</h2>
+            <p>بايثون هي لغة برمجة عالية المستوى تتميز ببساطتها وسهولة قراءتها. تتميز بأنها:</p>
+            <ul>
+                <li>لغة متعددة الأغراض (تستخدم في تطوير الويب، الذكاء الاصطناعي، تحليل البيانات وغيرها)</li>
+                <li>لغة مفسرة (لا تحتاج إلى ترجمة قبل التشغيل)</li>
+                <li>تدعم البرمجة الكائنية والوظيفية</li>
+                <li>تحتوي على مكتبات ضخمة لمختلف الأغراض</li>
+                <li>لغة مفتوحة المصدر ومجانية</li>
+            </ul>
+            
+            <div class="note">
+                <h3>لماذا نتعلم Python؟</h3>
+                <p>تعتبر Python واحدة من أفضل اللغات للبدء في تعلم البرمجة بسبب بساطتها وقوتها. كما أنها اللغة الأكثر طلباً في سوق العمل حالياً في مجالات مثل الذكاء الاصطناعي وتحليل البيانات.</p>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>أول برنامج في Python</h2>
+            <p>بايثون لغة بسيطة جداً، إليك أبسط برنامج يمكنك كتابته:</p>
+            
+            <div class="code-block">
+                print("مرحباً بالعالم!")
+            </div>
+            
+            <h3>شرح الكود:</h3>
+            <ol>
+                <li><code>print()</code> - دالة مدمجة في بايثون تستخدم لعرض النصوص أو القيم على الشاشة</li>
+                <li>النص الذي نريد عرضه نضعه بين علامتي تنصيص "" أو ''</li>
+                <li>لا تحتاج بايثون إلى فاصلة منقوطة في نهاية السطر (لكن يمكنك استخدامها إذا أردت)</li>
+            </ol>
+            
+            <div class="example">
+                <h3>مثال آخر:</h3>
+                <div class="code-block">
+                    # هذا تعليق في بايثون
+                    print("أهلاً وسهلاً بك في Code Academy!")
+                    print("سنتعلم البرمجة معاً")
+                    print("بايثون لغة رائعة!")
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>المتغيرات في Python</h2>
+            <p>المتغيرات في بايثون سهلة جداً ولا تحتاج إلى تحديد نوعها مسبقاً.</p>
+            
+            <h3>أنواع البيانات الأساسية:</h3>
+            <ul>
+                <li><code>int</code> - أعداد صحيحة (مثل 10، -5، 1000)</li>
+                <li><code>float</code> - أعداد عشرية (مثل 3.14، -0.5)</li>
+                <li><code>str</code> - نصوص (مثل "أحمد"، "مرحباً")</li>
+                <li><code>bool</code> - قيم منطقية (True أو False)</li>
+                <li><code>list</code> - قوائم قابلة للتعديل</li>
+                <li><code>tuple</code> - قوائم غير قابلة للتعديل</li>
+                <li><code>dict</code> - قواميس لتخزين البيانات بالمفاتيح</li>
+            </ul>
+            
+            <div class="code-block">
+                # تعريف المتغيرات في بايثون
+                name = "أحمد"
+                age = 12
+                height = 1.45
+                is_student = True
+                hobbies = ["البرمجة", "القراءة", "السباحة"]
+                
+                # طباعة المتغيرات
+                print("الاسم:", name)
+                print("العمر:", age)
+                print("الطول:", height, "متر")
+                print("هل هو طالب؟", is_student)
+                print("الهوايات:", hobbies)
+            </div>
+        </div>
+        
+        <div class="try-it">
+            <button class="try-btn">جرب الكود بنفسك في محرر الأكواد</button>
+        </div>
+        
+        <div class="content-section">
+            <h2>الهياكل الشرطية في Python</h2>
+            <p>تستخدم الجمل الشرطية لاتخاذ القرارات في البرنامج.</p>
+            
+            <div class="code-block">
+                age = 15
+                
+                if age < 10:
+                    print("أنت طفل")
+                elif age < 18:
+                    print("أنت مراهق")
+                else:
+                    print("أنت بالغ")
+            </div>
+            
+            <h3>ملاحظات مهمة:</h3>
+            <ul>
+                <li>بايثون تعتمد على المسافات البادئة (indentation) لتحديد الكتل البرمجية</li>
+                <li>يجب وضع النقطتين : بعد الشرط</li>
+                <li>elif هي اختصار لـ else if</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>الحلقات التكرارية في Python</h2>
+            <p>تستخدم الحلقات لتكرار تنفيذ جزء من الكود.</p>
+            
+            <h3>حلقة for:</h3>
+            <div class="code-block">
+                # طباعة الأعداد من 1 إلى 5
+                for i in range(1, 6):
+                    print(i)
+                
+                # طباعة عناصر القائمة
+                fruits = ["تفاح", "موز", "برتقال"]
+                for fruit in fruits:
+                    print("أحب", fruit)
+            </div>
+            
+            <h3>حلقة while:</h3>
+            <div class="code-block">
+                # عد تنازلي من 5 إلى 1
+                count = 5
+                while count > 0:
+                    print(count)
+                    count -= 1
+                print("انطلق!")
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>كيف تبدأ مع Python؟</h2>
+            <ol>
+                <li>نزل Python من الموقع الرسمي (python.org) وتثبيته</li>
+                <li>استخدم محرر أكواد مثل Visual Studio Code أو PyCharm</li>
+                <li>ابدأ بكتابة برامج بسيطة مثل التي في هذه الصفحة</li>
+                <li>احفظ ملفاتك بامتداد .py</li>
+                <li>جرب تعديل الأكواد وتشغيلها لترى النتائج</li>
+            </ol>
+            
+            <div class="note">
+                <h3>نصيحة للمبتدئين</h3>
+                <p>ابدأ بتجربة الأكواد البسيطة ثم تدرج إلى مواضيع أكثر تقدماً. بايثون لغة سهلة التعلم لكنها قوية جداً!</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Code Academy - جميع الحقوق محفوظة</p>
+        <p><a href="ex1_python.html" style="color: var(--secondary-color);">الانتقال إلى أول برنامج بلغة Python →</a></p>
+        <p><a href="/html/python.html" style="color: var(--secondary-color);">الانتقال إلى صفحة الدروس →</a></p>
+    </footer>
+    
+    <script>
+        // كود جافاسكريبت بسيط للتفاعل مع زر "جرب الكود"
+        document.querySelector('.try-btn').addEventListener('click', function() {
+            alert('سيتم نقلك إلى محرر الأكواد التفاعلي لتجربة كتابة وتشغيل كود Python');
+            window.open("https://www.programiz.com/python-programming/online-compiler/", "_blank");
+        });
+    </script>
+</body>
+</html>

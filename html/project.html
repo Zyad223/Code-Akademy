@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشاريع التعليمية - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        
+        /* محتوى الصفحة */
+        .projects-page {
+            padding: 50px 5%;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #A0AEC0;
+        }
+        
+        /* مشاريع الطلاب */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .project-header {
+            position: relative;
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .project-details {
+            padding: 20px;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .project-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-left: 10px;
+            object-fit: cover;
+        }
+        
+        .project-date {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .project-description {
+            color: #718096;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tech-tag {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .project-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .project-likes {
+            display: flex;
+            align-items: center;
+            color: #718096;
+        }
+        
+        .project-likes i {
+            margin-left: 5px;
+            color: var(--error-color);
+        }
+        
+        .view-btn {
+            padding: 8px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .view-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* مشاريع مميزة */
+        .featured-section {
+            margin-bottom: 50px;
+        }
+        
+        .featured-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .featured-projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+        }
+        
+        .featured-project {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            transition: transform 0.3s;
+        }
+        
+        .featured-project:hover {
+            transform: translateY(-5px);
+        }
+        
+        .featured-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .featured-content {
+            padding: 20px;
+            flex: 1;
+        }
+        
+        .featured-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* التذييل */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 5% 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #CBD5E0;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 1200px) {
+            .featured-projects {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            
+            .nav-links {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px 15px;
+            }
+            
+            .user-menu {
+                margin-top: 15px;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .projects-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .featured-project {
+                flex-direction: column;
+            }
+            
+            .featured-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>Code Academy</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="home.html">الرئيسية</a></li>
+                <li><a href="corses.html">الدورات</a></li>
+                <li><a href="game.html">الألعاب التعليمية</a></li>
+                <li><a href="project.html">المشاريع</a></li>
+                <li><a href="info.html">عن المنصة</a></li>
+            </ul>
+            
+            <div class="user-menu">
+                <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+            </div>
+        </nav>
+    </header>
+    <!-- محتوى الصفحة -->
+    <main class="projects-page">
+        <div class="page-header">
+            <h1 class="page-title">معرض مشاريع الطلاب</h1>
+            
+            <div class="filter-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ابحث عن مشروع...">
+                </div>
+                
+                <button class="filter-btn active">الكل</button>
+                <button class="filter-btn">ألعاب</button>
+                <button class="filter-btn">مواقع ويب</button>
+                <button class="filter-btn">تطبيقات</button>
+            </div>
+        </div>
+        
+        <!-- مشاريع مميزة -->
+        <div class="featured-section">
+            <h2 class="featured-title">مشاريع مميزة هذا الأسبوع</h2>
+            
+            <div class="featured-projects">
+                <div class="featured-project">
+                    <img src="/photo/snake game.jfif" alt="مشروع مميز" class="featured-image">
+                    <div class="featured-content">
+                        <span class="featured-badge">مميز</span>
+                        <h3>لعبة الثعبان</h3>
+                        <p class="project-description">لعبة ترفيهية عن أفعى تحاول التهام أكبر عدد من الفاكهة.</p>
+                        
+                        <div class="project-meta">
+                            <div class="project-author">
+                                <img src="/photo/kids.jpg" alt="صورة الطالب" class="author-avatar">
+                                <span>عمر محمد</span>
+                            </div>
+                            <span class="project-date">12 يونيو 2023</span>
+                        </div>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">برمجة الألعاب</span>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <div class="project-likes">
+                                <i class="fas fa-heart"></i>
+                                <span>124 إعجاب</span>
+                            </div>
+                           <a href="/html/game/game1.html"> <button class="view-btn">عرض المشروع</button></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="featured-project">
+                    <img src="/photo/learb.jfif" alt="مشروع مميز" class="featured-image">
+                    <div class="featured-content">
+                        <span class="featured-badge">مميز</span>
+                        <h3>موقع تعليم البرمجة</h3>
+                        <p class="project-description">موقع تعليمي متكامل يقدم دروس برمجة مبسطة للأطفال مع تمارين تفاعلية.</p>
+                        
+                        <div class="project-meta">
+                            <div class="project-author">
+                                <img src=".png" alt="صورة الطالب" class="author-avatar">
+                                <span>سارة أحمد</span>
+                            </div>
+                            <span class="project-date">5 يونيو 2023</span>
+                        </div>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <div class="project-likes">
+                                <i class="fas fa-heart"></i>
+                                <span>98 إعجاب</span>
+                            </div>
+                            <button class="view-btn">لاحقا</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- جميع المشاريع -->
+        <h2 class="featured-title">استكشف جميع المشاريع</h2>
+        
+        <div class="projects-container">
+            <div class="project-card">
+                <div class="project-header">
+                    <img src="/photo/calc.png" alt="مشروع طالب" class="project-image">
+                    <span class="project-badge">جديد</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">
+                        <div class="project-author">
+                            <img src=".png" alt="صورة الطالب" class="author-avatar">
+                            <span>يوسف خالد</span>
+                        </div>
+                        <span class="project-date">3 يونيو 2023</span>
+                    </div>
+                    
+                    <h3 class="project-title">حاسبة رياضية ذكية</h3>
+                    <p class="project-description">تطبيق يحل المسائل الرياضية مع شرح خطوات الحل بطريقة مبسطة.</p>
+                    
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Tkinter</span>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <div class="project-likes">
+                            <i class="fas fa-heart"></i>
+                            <span>76 إعجاب</span>
+                        </div>
+                        <a href="project/calc.html"><button class="view-btn">عرض المشروع</button></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <img src="/photo/chat.jfif" alt="مشروع طالب" class="project-image">
+                    <span class="project-badge">شائع</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">
+                        <div class="project-author">
+                            <img src="" alt="صورة الطالب" class="author-avatar">
+                            <span>لينا فارس</span>
+                        </div>
+                        <span class="project-date">28 مايو 2023</span>
+                    </div>
+                    
+                    <h3 class="project-title">روبوت محادثة</h3>
+                    <p class="project-description">روبوت ذكي يجيب على أسئلة الأطفال التعليمية بطريقة مسلية.</p>
+                    
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">AI</span>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <div class="project-likes">
+                            <i class="fas fa-heart"></i>
+                            <span>112 إعجاب</span>
+                        </div>
+                       <a href="/html/project/chat.html"> <button class="view-btn">عرض المشروع</button></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <img src="/photo/math.jfif" alt="مشروع طالب" class="project-image">
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">
+                        <div class="project-author">
+                            <img src=".png" alt="صورة الطالب" class="author-avatar">
+                            <span>خالد وليد</span>
+                        </div>
+                        <span class="project-date">20 مايو 2023</span>
+                    </div>
+                    
+                    <h3 class="project-title">تطبيق جدول الضرب</h3>
+                    <p class="project-description">تطبيق يساعد الأطفال على حفظ جدول الضرب من خلال الألعاب والتحديات.</p>
+                    
+                    <div class="project-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">React</span>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <div class="project-likes">
+                            <i class="fas fa-heart"></i>
+                            <span>64 إعجاب</span>
+                        </div>
+                        <button class="view-btn">لاحقاً</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <img src="/photo/mymor.png" alt="مشروع طالب" class="project-image">
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">
+                        <div class="project-author">
+                            <img src=".png" alt="صورة الطالب" class="author-avatar">
+                            <span>نورا سعيد</span>
+                        </div>
+                        <span class="project-date">15 مايو 2023</span>
+                    </div>
+                    
+                    <h3 class="project-title">لعبة الذاكرة البرمجية</h3>
+                    <p class="project-description">لعبة ذاكرة تعليمية تساعد على تعلم مفاهيم البرمجة الأساسية.</p>
+                    
+                    <div class="project-tech">
+                        <span class="tech-tag">Scratch</span>
+                        <span class="tech-tag">ألعاب</span>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <div class="project-likes">
+                            <i class="fas fa-heart"></i>
+                            <span>89 إعجاب</span>
+                        </div>
+                        <a href="/html/project/Memory_game.html"><button class="view-btn">عرض المشروع</button></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <img src="/photo/english.jfif" alt="مشروع طالب" class="project-image">
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">
+                        <div class="project-author">
+                            <img src=".png" alt="صورة الطالب" class="author-avatar">
+                            <span>فهد عبدالله</span>
+                        </div>
+                        <span class="project-date">10 مايو 2023</span>
+                    </div>
+                    
+                    <h3 class="project-title">تطبيق تعلم الإنجليزية</h3>
+                    <p class="project-description">تطبيق يساعد الأطفال على تعلم اللغة الإنجليزية من خلال الصور والألعاب.</p>
+                    
+                    <div class="project-tech">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Dart</span>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <div class="project-likes">
+                            <i class="fas fa-heart"></i>
+                            <span>57 إعجاب</span>
+                        </div>
+                        <button class="view-btn">لاحقاً</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <img src="/photo/story.jfif" alt="مشروع طالب" class="project-image">
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">
+                        <div class="project-author">
+                            <img src=".png" alt="صورة الطالب" class="author-avatar">
+                            <span>ريماس علي</span>
+                        </div>
+                        <span class="project-date">5 مايو 2023</span>
+                    </div>
+                    
+                    <h3 class="project-title">موقع قصص برمجية</h3>
+                    <p class="project-description">موقع يقدم قصصاً تعليمية تشرح مفاهيم البرمجة للأطفال بطريقة مسلية.</p>
+                    
+                    <div class="project-tech">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <div class="project-likes">
+                            <i class="fas fa-heart"></i>
+                            <span>43 إعجاب</span>
+                        </div>
+                        <button class="view-btn">لاحقاً</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Code Academy</h3>
+                <p>منصة تعليمية ممتعة لتعليم البرمجة للأطفال بطريقة تفاعلية وجذابة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="corses.html">الدورات</a></li>
+                    <li><a href="game.html"> الألعاب التعليمية</a></li>
+                    <li><a href="project.html">المشاريع</a></li>
+                    <li><a href="info.html">عن المنصة</a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@codeacademy.com</li>
+                    <li><i class="fas fa-phone"></i> +963 12 345 6789</li>
+                    <li><i class="fas fa-map-marker-alt"></i> دمشق, سوريا</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Code Academy. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // كود جافاسكريبت للتفاعلات
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const projectTitle = this.closest('.project-card').querySelector('.project-title').textContent;
+                alert(`سيتم عرض مشروع "${projectTitle}" في نافذة جديدة.`);
+            });
+        });
+        
+        // فلترة المشاريع
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                this.classList.add('active');
+                
+                const category = this.textContent;
+                const projects = document.querySelectorAll('.project-card');
+                
+                projects.forEach(project => {
+                    if (category === 'الكل') {
+                        project.style.display = 'block';
+                    } else {
+                        const projectDesc = project.querySelector('.project-description').textContent;
+                        const projectTech = project.querySelector('.project-tech').textContent;
+                        
+                        if (projectDesc.includes(category) || projectTech.includes(category)) {
+                            project.style.display = 'block';
+                        } else {
+                            project.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+        
+        // بحث المشاريع
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const projects = document.querySelectorAll('.project-card');
+            
+            projects.forEach(project => {
+                const title = project.querySelector('.project-title').textContent.toLowerCase();
+                const desc = project.querySelector('.project-description').textContent.toLowerCase();
+                const author = project.querySelector('.project-author span').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || desc.includes(searchTerm) || author.includes(searchTerm)) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        });
+        
+        // إعجاب بالمشاريع
+        document.querySelectorAll('.project-likes').forEach(like => {
+            like.addEventListener('click', function() {
+                const likesCount = this.querySelector('span');
+                let count = parseInt(likesCount.textContent);
+                count++;
+                likesCount.textContent = count + ' إعجاب';
+                
+                this.querySelector('i').style.color = 'var(--error-color)';
+            });
+        });
+    </script>
+</body>
+</html>

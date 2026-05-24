@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجمل الشرطية - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .code-block {
+            background-color: #2D3748;
+            color: #F7FAFC;
+            border-radius: 5px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        
+        .code-comment {
+            color: #A0AEC0;
+            font-style: italic;
+        }
+        
+        .code-keyword {
+            color: #F687B3;
+            font-weight: bold;
+        }
+        
+        .code-string {
+            color: #68D391;
+        }
+        
+        .code-function {
+            color: #63B3ED;
+        }
+        
+        .code-number {
+            color: #F6AD55;
+        }
+        
+        .conditional-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .conditional-title {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .interactive-section {
+            background-color: #F0FFF4;
+            border: 1px solid #C6F6D5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .try-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .try-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .flowchart {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .flowchart img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>Code Academy</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="/html/home.html">الرئيسية</a></li>
+                <li><a href="/html/corses.html">الدورات</a></li>
+                <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+                <li><a href="/html/project.html">المشاريع</a></li>
+                <li><a href="/html/info.html">عن المنصة</a></li>
+            </ul>
+            
+            <div class="user-menu">
+                <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="header">
+            <h1>الجمل الشرطية في C++</h1>
+            <p>تعلم كيفية اتخاذ القرارات في برامجك باستخدام if و else</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>ما هي الجمل الشرطية؟</h2>
+            <p>الجمل الشرطية تسمح لبرنامجك باتخاذ قرارات بناءً على شروط معينة. مثل:</p>
+            <ul>
+                <li>إذا كانت العلامة أكبر من 50، اطبع "ناجح"</li>
+                <li>إذا كان الوقت صباحاً، قل "صباح الخير"</li>
+                <li>إذا كان العمر أكبر من 18، اسمح بالدخول</li>
+            </ul>
+            
+            <div class="flowchart">
+                <img src="https://i.imgur.com/JqYeYnR.png" alt="مخطط انسيابي للجمل الشرطية" style="background-color: #eee; padding: 20px;">
+                <p>مخطط انسيابي يوضح كيفية عمل الجمل الشرطية</p>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>أنواع الجمل الشرطية</h2>
+            
+            <div class="conditional-card">
+                <h3 class="conditional-title">if (إذا)</h3>
+                <p>تنفذ الكود فقط إذا كان الشرط صحيحاً</p>
+                <div class="code-block">
+                    <span class="code-keyword">int</span> age = <span class="code-number">15</span>;<br>
+                    <span class="code-keyword">if</span> (age >= <span class="code-number">13</span>) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"يمكنك مشاهدة الفيلم"</span> << endl;<br>
+                    }
+                </div>
+            </div>
+            
+            <div class="conditional-card">
+                <h3 class="conditional-title">if...else (إذا...وإلا)</h3>
+                <p>تنفذ كوداً إذا كان الشرط صحيحاً، وكوداً آخر إذا كان خطأ</p>
+                <div class="code-block">
+                    <span class="code-keyword">int</span> score = <span class="code-number">75</span>;<br>
+                    <span class="code-keyword">if</span> (score >= <span class="code-number">50</span>) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"ناجح"</span> << endl;<br>
+                    } <span class="code-keyword">else</span> {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"راسب"</span> << endl;<br>
+                    }
+                </div>
+            </div>
+            
+            <div class="conditional-card">
+                <h3 class="conditional-title">if...else if...else (إذا...وإذا...وإلا)</h3>
+                <p>تتحقق من عدة شروط بالترتيب</p>
+                <div class="code-block">
+                    <span class="code-keyword">int</span> grade = <span class="code-number">85</span>;<br>
+                    <span class="code-keyword">if</span> (grade >= <span class="code-number">90</span>) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"ممتاز"</span> << endl;<br>
+                    } <span class="code-keyword">else if</span> (grade >= <span class="code-number">80</span>) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"جيد جداً"</span> << endl;<br>
+                    } <span class="code-keyword">else if</span> (grade >= <span class="code-number">70</span>) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"جيد"</span> << endl;<br>
+                    } <span class="code-keyword">else</span> {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"مقبول"</span> << endl;<br>
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="interactive-section">
+            <h2>جرب بنفسك!</h2>
+            <p>عدل الكود التالي لتجربة الجمل الشرطية:</p>
+            
+            <div class="code-block" id="editableCode" contenteditable="true">
+                <span class="code-keyword">#include</span> &lt;iostream&gt;<br>
+                <span class="code-keyword">using namespace</span> std;<br>
+                <br>
+                <span class="code-keyword">int</span> <span class="code-function">main</span>() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">int</span> age = <span class="code-number">15</span>;<br>
+                <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// اكتب جملتك الشرطية هنا</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (age >= <span class="code-number">18</span>) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"يمكنك القيادة"</span> << endl;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;} <span class="code-keyword">else</span> {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"لا يمكنك القيادة بعد"</span> << endl;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-number">0</span>;<br>
+                }
+            </div>
+            
+            <button class="try-btn" onclick="runCode()">تشغيل الكود</button>
+            
+            <div id="output" style="margin-top: 20px; padding: 15px; background-color: white; border-radius: 5px; display: none;">
+                <h3>النتيجة:</h3>
+                <div id="outputContent"></div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>تحدي الجمل الشرطية</h2>
+            <p>اكتب برنامجاً يطلب من المستخدم إدخال درجة الحرارة، ثم يطبع:</p>
+            <ul>
+                <li>"الجو بارد" إذا كانت أقل من 10</li>
+                <li>"الجو معتدل" إذا كانت بين 10 و 25</li>
+                <li>"الجو حار" إذا كانت أكثر من 25</li>
+            </ul>
+            
+            <div class="code-block" style="background-color: #f5f5f5; color: var(--text-color);">
+                <span class="code-comment">// اكتب كودك هنا</span><br>
+                <span class="code-comment">// تلميح: استخدم cin لقراءة المدخلات من المستخدم</span><br>
+                <span class="code-comment">// مثال: cin >> temperature;</span>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Code Academy - جميع الحقوق محفوظة</p>
+        <p><a href="c++_loop.html" style="color: var(--accent-color);">الانتقال إلى درس الحلقات التكرارية →</a></p>
+        <p><a href="c++_pr2.html" style="color: var(--accent-color);">العودة إلى درس المتغيرات وأنواع البيانات →</a></p>
+
+    </footer>
+    
+    <script>
+        function runCode() {
+            const outputDiv = document.getElementById('output');
+            const outputContent = document.getElementById('outputContent');
+            const code = document.getElementById('editableCode').textContent;
+            
+            // محاكاة تشغيل الكود
+            if (code.includes("age >= 18")) {
+                outputContent.innerHTML = "لا يمكنك القيادة بعد";
+            } else {
+                outputContent.innerHTML = "النتيجة ستظهر هنا عند تشغيل الكود";
+            }
+            
+            outputDiv.style.display = 'block';
+        }
+        
+        // إضافة تأثيرات للتعليمات البرمجية القابلة للتعديل
+        document.getElementById('editableCode').addEventListener('focus', function() {
+            this.style.backgroundColor = '#4A5568';
+            this.style.color = 'white';
+        });
+        
+        document.getElementById('editableCode').addEventListener('blur', function() {
+            this.style.backgroundColor = '#2D3748';
+            this.style.color = '#F7FAFC';
+        });
+    </script>
+</body>
+</html>

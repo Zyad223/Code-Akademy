@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الذاكرة البرمجية - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .game-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .game-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background-color: #F0F4F8;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .memory-card {
+            height: 120px;
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .memory-card.flipped {
+            background-color: white;
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.matched {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            cursor: default;
+        }
+        
+        .code-block {
+            background-color: #2D3748;
+            color: #F7FAFC;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        
+        .code-comment {
+            color: #A0AEC0;
+            font-style: italic;
+        }
+        
+        .code-keyword {
+            color: #F687B3;
+            font-weight: bold;
+        }
+        
+        .code-string {
+            color: #68D391;
+        }
+        
+        .code-function {
+            color: #63B3ED;
+        }
+        
+        .code-number {
+            color: #F6AD55;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2a5f8a;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e6c231;
+        }
+        
+        .game-over {
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .game-over h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .memory-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .game-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .game-stats {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>Code Academy</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="/html/home.html">الرئيسية</a></li>
+            <li><a href="/html/corses.html">الدورات</a></li>
+            <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+            <li><a href="/html/project.html">المشاريع</a></li>
+            <li><a href="/html/info.html">عن المنصة</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+        </div>
+    </nav>
+</header>
+    
+    <div class="container">
+        <div class="header">
+            <h1>لعبة الذاكرة البرمجية</h1>
+            <p>اختبر معرفتك البرمجية بمطابقة الأكواد مع نتائجها الصحيحة!</p>
+        </div>
+        
+        <div class="game-container">
+            <div class="game-info">
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">المحاولات</div>
+                        <div class="stat-value" id="attempts">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">التطابقات</div>
+                        <div class="stat-value" id="matches">0 / 8</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">الوقت</div>
+                    <div class="stat-value" id="timer">00:00</div>
+                </div>
+            </div>
+            
+            <div class="memory-board" id="memoryBoard">
+                <!-- سيتم ملء هذا القسم بالبطاقات عبر JavaScript -->
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="newGameBtn">لعبة جديدة</button>
+                <button class="btn btn-secondary" id="showSolutionBtn">عرض الحل</button>
+            </div>
+            
+            <div class="game-over" id="gameOver">
+                <h2>مبروك! لقد أكملت اللعبة!</h2>
+                <p>عدد المحاولات: <span id="finalAttempts"></span></p>
+                <p>الوقت المستغرق: <span id="finalTime"></span></p>
+                <button class="btn btn-primary" id="playAgainBtn">العب مرة أخرى</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // بيانات اللعبة - أزواج من الأكواد ونتائجها
+        const cardData = [
+            {
+                code: `print(<span class="code-string">"Hello"</span> + <span class="code-string">"World"</span>)`,
+                result: "HelloWorld"
+            },
+            {
+                code: `numbers = [1, 2, 3]<br>print(numbers[1])`,
+                result: "2"
+            },
+            {
+                code: `x = 5<br>y = 2<br>print(x ** y)`,
+                result: "25"
+            },
+            {
+                code: `name = <span class="code-string">"Ali"</span><br>print(<span class="code-string">"Hello"</span>, name)`,
+                result: "Hello Ali"
+            },
+            {
+                code: `for i in range(3):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)`,
+                result: "0<br>1<br>2"
+            },
+            {
+                code: `def add(a, b):<br>&nbsp;&nbsp;&nbsp;&nbsp;return a + b<br>print(add(3, 4))`,
+                result: "7"
+            },
+            {
+                code: `text = <span class="code-string">"Python"</span><br>print(text[1:4])`,
+                result: "yth"
+            },
+            {
+                code: `nums = [1, 2, 3]<br>nums.append(4)<br>print(len(nums))`,
+                result: "4"
+            }
+        ];
+        
+        // حالة اللعبة
+        let gameState = {
+            cards: [],
+            flippedCards: [],
+            matchedPairs: 0,
+            attempts: 0,
+            timer: null,
+            seconds: 0,
+            gameActive: false
+        };
+        
+        // عناصر DOM
+        const memoryBoard = document.getElementById('memoryBoard');
+        const attemptsDisplay = document.getElementById('attempts');
+        const matchesDisplay = document.getElementById('matches');
+        const timerDisplay = document.getElementById('timer');
+        const newGameBtn = document.getElementById('newGameBtn');
+        const showSolutionBtn = document.getElementById('showSolutionBtn');
+        const gameOverDiv = document.getElementById('gameOver');
+        const finalAttempts = document.getElementById('finalAttempts');
+        const finalTime = document.getElementById('finalTime');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        
+        // تهيئة اللعبة
+        function initGame() {
+            // إعادة تعيين حالة اللعبة
+            gameState = {
+                cards: [],
+                flippedCards: [],
+                matchedPairs: 0,
+                attempts: 0,
+                timer: null,
+                seconds: 0,
+                gameActive: true
+            };
+            
+            // تحديث العرض
+            updateGameDisplay();
+            
+            // إخفاء شاشة النهاية
+            gameOverDiv.style.display = 'none';
+            
+            // إنشاء بطاقات اللعبة
+            createCards();
+            
+            // بدء المؤقت
+            startTimer();
+        }
+        
+        // إنشاء بطاقات اللعبة
+        function createCards() {
+            memoryBoard.innerHTML = '';
+            
+            // مضاعفة البيانات لإنشاء أزواج
+            let gameCards = [];
+            cardData.forEach((item, index) => {
+                gameCards.push({...item, id: index * 2, type: 'code'});
+                gameCards.push({...item, id: index * 2 + 1, type: 'result'});
+            });
+            
+            // خلط البطاقات
+            gameCards = shuffleArray(gameCards);
+            gameState.cards = gameCards;
+            
+            // عرض البطاقات
+            gameCards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.dataset.id = card.id;
+                
+                // إضافة المحتوى بناءً على نوع البطاقة
+                if (card.type === 'code') {
+                    cardElement.innerHTML = `<div class="code-block">${card.code}</div>`;
+                } else {
+                    cardElement.textContent = card.result;
+                }
+                
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                memoryBoard.appendChild(cardElement);
+            });
+        }
+        
+        // قلب البطاقة
+        function flipCard(cardElement) {
+            if (!gameState.gameActive) return;
+            
+            const cardId = parseInt(cardElement.dataset.id);
+            const card = gameState.cards.find(c => c.id === cardId);
+            
+            // التحقق من إمكانية قلب البطاقة
+            if (cardElement.classList.contains('flipped') || 
+                cardElement.classList.contains('matched') ||
+                gameState.flippedCards.length >= 2) {
+                return;
+            }
+            
+            // قلب البطاقة
+            cardElement.classList.add('flipped');
+            gameState.flippedCards.push({element: cardElement, card});
+            
+            // التحقق من التطابق إذا كان هناك بطاقتين مقلوبتين
+            if (gameState.flippedCards.length === 2) {
+                gameState.attempts++;
+                updateGameDisplay();
+                
+                const card1 = gameState.flippedCards[0];
+                const card2 = gameState.flippedCards[1];
+                
+                if (card1.card.code === card2.card.code) {
+                    // تطابق صحيح
+                    setTimeout(() => {
+                        card1.element.classList.add('matched');
+                        card2.element.classList.add('matched');
+                        gameState.flippedCards = [];
+                        gameState.matchedPairs++;
+                        updateGameDisplay();
+                        
+                        // التحقق من انتهاء اللعبة
+                        if (gameState.matchedPairs === cardData.length) {
+                            endGame();
+                        }
+                    }, 500);
+                } else {
+                    // لا يوجد تطابق
+                    setTimeout(() => {
+                        card1.element.classList.remove('flipped');
+                        card2.element.classList.remove('flipped');
+                        gameState.flippedCards = [];
+                    }, 1000);
+                }
+            }
+        }
+        
+        // تحديث عرض معلومات اللعبة
+        function updateGameDisplay() {
+            attemptsDisplay.textContent = gameState.attempts;
+            matchesDisplay.textContent = `${gameState.matchedPairs} / ${cardData.length}`;
+            
+            // تحديث المؤقت
+            const minutes = Math.floor(gameState.seconds / 60);
+            const secs = gameState.seconds % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // بدء المؤقت
+        function startTimer() {
+            if (gameState.timer) clearInterval(gameState.timer);
+            gameState.seconds = 0;
+            gameState.timer = setInterval(() => {
+                gameState.seconds++;
+                updateGameDisplay();
+            }, 1000);
+        }
+        
+        // إنهاء اللعبة
+        function endGame() {
+            gameState.gameActive = false;
+            clearInterval(gameState.timer);
+            
+            // عرض شاشة النهاية
+            finalAttempts.textContent = gameState.attempts;
+            finalTime.textContent = timerDisplay.textContent;
+            gameOverDiv.style.display = 'block';
+        }
+        
+        // عرض الحل
+        function showSolution() {
+            if (!gameState.gameActive) return;
+            
+            // إيقاف اللعبة
+            gameState.gameActive = false;
+            clearInterval(gameState.timer);
+            
+            // قلب جميع البطاقات
+            document.querySelectorAll('.memory-card').forEach(card => {
+                if (!card.classList.contains('matched')) {
+                    card.classList.add('flipped');
+                }
+            });
+        }
+        
+        // خلط المصفوفة (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+        
+        // أحداث الأزرار
+        newGameBtn.addEventListener('click', initGame);
+        showSolutionBtn.addEventListener('click', showSolution);
+        playAgainBtn.addEventListener('click', initGame);
+        
+        // بدء اللعبة عند تحميل الصفحة
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>

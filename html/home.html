@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        /*مين سمير*/
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-left: 50px;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 80%;
+        }
+        
+        .cta-button {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            animation: float 3s ease-in-out infinite;
+            border-radius: 100px;
+
+        }
+        
+        /* قسم المميزات */
+        .features {
+            padding: 80px 5%;
+            text-align: center;
+            background-color: white;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .features-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* قسم الدورات */
+        .courses {
+            padding: 80px 5%;
+            background-color: #F8F9FA;
+        }
+        
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .view-all {
+            color: var(--primary-color);
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .view-all:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+        
+        .course-info {
+            padding: 20px;
+        }
+        
+        .course-category {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .course-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .course-progress {
+            margin-top: 15px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #E2E8F0;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+        
+        /* قسم الشهادات */
+        .achievements {
+            padding: 80px 5%;
+            background-color: white;
+            text-align: center;
+        }
+        
+        .badges-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .badge {
+            width: 120px;
+            height: 120px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .badge:hover {
+            transform: scale(1.1);
+        }
+        
+        .badge i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .badge span {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        /* قسم الاشتراك */
+        .newsletter {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .subscribe-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .subscribe-btn {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 0 30px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .subscribe-btn:hover {
+            background-color: #FFC107;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 5% 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #CBD5E0;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+        
+        /* تأثيرات الحركة */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-left: 0;
+                margin-bottom: 40px;
+            }
+            
+            .hero-content p {
+                max-width: 100%;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            
+            .nav-links {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px 15px;
+            }
+            
+            .user-menu {
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .subscribe-form {
+                flex-direction: column;
+            }
+            
+            .subscribe-input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .subscribe-btn {
+                border-radius: 30px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>Code Academy</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="home.html">الرئيسية</a></li>
+            <li><a href="corses.html">الدورات</a></li>
+            <li><a href="game.html">الألعاب التعليمية</a></li>
+            <li><a href="project.html">المشاريع</a></li>
+            <li><a href="info.html">عن المنصة</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+        </div>
+    </nav>
+</header>
+    <!-- قسم البطل -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>تعلم البرمجة بطريقة ممتعة وسهلة!</h1>
+            <p>انضم إلى آلاف الأطفال الذين يتعلمون البرمجة كل يوم مع منصتنا التفاعلية المصممة خصيصاً للأطفال</p>
+           <a href="/html/corses.html"> <button class="cta-button">ابدأ التعلم الآن</button></a>
+        </div>
+        <div class="hero-image">
+            <img src="/photo/kids_code.webp" alt="أطفال يتعلمون البرمجة">
+        </div>
+    </section>
+    
+    <!-- قسم المميزات -->
+    <section class="features">
+        <h2 class="section-title">لماذا تختار Code Academy؟</h2>
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>تعلم عن طريق اللعب</h3>
+                <p>ألعاب تفاعلية تجعل تعلم البرمجة ممتعاً وسهلاً</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>مدربون خبراء</h3>
+                <p>تعلم من أفضل المدربين المتخصصين في تعليم الأطفال</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>نظام المكافآت</h3>
+                <p>احصل على شهادات وشعارات عند إكمال الدروس</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الدورات -->
+    <section class="courses">
+        <div class="courses-header">
+            <h2 class="section-title">الدورات الأكثر شهرة</h2>
+            <a href="#" class="view-all">عرض الكل</a>
+        </div>
+        
+        <div class="courses-grid">
+            <div class="course-card">
+                <img src="/photo/c++.jfif" alt="دورة C++" class="course-image">
+                <div class="course-info">
+                    <span class="course-category">C++</span>
+                    <h3 class="course-title">أساسيات البرمجة بلغة C++</h3>
+                    <div class="course-meta">
+                        <span><i class="far fa-user"></i> 12-15 سنة</span>
+                        <span><i class="far fa-clock"></i> 8 ساعات</span>
+                    </div>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 35%"></div>
+                        </div>
+                        <div class="progress-text">35% مكتمل</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card">
+                <img src="/photo/python.jpg" alt="دورة بايثون" class="course-image">
+                <div class="course-info">
+                    <span class="course-category">Python</span>
+                    <h3 class="course-title">تعلم بايثون للمبتدئين</h3>
+                    <div class="course-meta">
+                        <span><i class="far fa-user"></i> 10-14 سنة</span>
+                        <span><i class="far fa-clock"></i> 6 ساعات</span>
+                    </div>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 70%"></div>
+                        </div>
+                        <div class="progress-text">70% مكتمل</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card">
+                <img src="/photo/front end.jfif" alt="دورة ويب" class="course-image">
+                <div class="course-info">
+                    <span class="course-category">Web</span>
+                    <h3 class="course-title">تصميم المواقع للأطفال</h3>
+                    <div class="course-meta">
+                        <span><i class="far fa-user"></i> 12-16 سنة</span>
+                        <span><i class="far fa-clock"></i> 10 ساعات</span>
+                    </div>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 15%"></div>
+                        </div>
+                        <div class="progress-text">15% مكتمل</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card">
+                <img src="/photo/scrach.jfif" alt="دورة ألعاب" class="course-image">
+                <div class="course-info">
+                    <span class="course-category">ألعاب</span>
+                    <h3 class="course-title">برمجة الألعاب بلغة سكراتش</h3>
+                    <div class="course-meta">
+                        <span><i class="far fa-user"></i> 8-12 سنة</span>
+                        <span><i class="far fa-clock"></i> 5 ساعات</span>
+                    </div>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 90%"></div>
+                        </div>
+                        <div class="progress-text">90% مكتمل</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الشهادات -->
+    <section class="achievements">
+        <h2 class="section-title">إنجازاتك</h2>
+        <p>احصل على شهادات وشعارات عند إكمال الدورات</p>
+        
+        <div class="badges-container">
+            <div class="badge">
+                <i class="fas fa-medal"></i>
+                <span>المبتدئ</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-star"></i>
+                <span>5 دروس</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-code"></i>
+                <span>مبرمج صغير</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-gamepad"></i>
+                <span>صانع ألعاب</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الاشتراك -->
+    <section class="newsletter">
+        <h2>اشترك في نشرتنا البريدية</h2>
+        <p>احصل على آخر الأخبار والعروض الخاصة بدوراتنا الجديدة مباشرة إلى بريدك الإلكتروني</p>
+        
+        <form class="subscribe-form">
+            <input type="email" placeholder="أدخل بريدك الإلكتروني" class="subscribe-input" required>
+            <button type="submit" class="subscribe-btn">اشترك الآن</button>
+        </form>
+    </section>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Code Academy</h3>
+                <p>منصة تعليمية ممتعة لتعليم البرمجة للأطفال بطريقة تفاعلية وجذابة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="corses.html">الدورات</a></li>
+                    <li><a href="game.html"> الألعاب التعليمية</a></li>
+                    <li><a href="project.html">المشاريع</a></li>
+                    <li><a href="info.html">عن المنصة</a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@codeacademy.com</li>
+                    <li><i class="fas fa-phone"></i> +963 12 345 6789</li>
+                    <li><i class="fas fa-map-marker-alt"></i> دمشق, سوريا</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Code Academy. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // كود جافاسكريبت للتفاعلات
+        document.querySelector('.cta-button').addEventListener('click', function() {
+            alert('سوف يتم توجيهك إلى صفحة الدورات المتاحة!');
+        });
+        
+        // تأثير التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // محاكاة اشتراك النشرة البريدية
+        document.querySelector('.subscribe-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            alert(`شكراً لاشتراكك ${email}! سيصلك آخر أخبارنا قريباً.`);
+            this.querySelector('input').value = '';
+        });
+    </script>
+</body>
+</html>

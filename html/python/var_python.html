@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتغيرات وأنواع البيانات في Python - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+            /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .code-block {
+            background-color: #2D3748;
+            color: #F7FAFC;
+            border-radius: 5px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        
+        .code-comment {
+            color: #A0AEC0;
+            font-style: italic;
+        }
+        
+        .code-keyword {
+            color: #F687B3;
+            font-weight: bold;
+        }
+        
+        .code-string {
+            color: #68D391;
+        }
+        
+        .code-function {
+            color: #63B3ED;
+        }
+        
+        .code-number {
+            color: #F6AD55;
+        }
+        
+        .type-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .type-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .type-icon {
+            margin-left: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .note {
+            background-color: #E3F2FD;
+            border-right: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .try-section {
+            background-color: #F0FFF4;
+            border: 1px solid #C6F6D5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .try-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .try-btn:hover {
+            background-color: #2a5f8a;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   <header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>Code Academy</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="/html/home.html">الرئيسية</a></li>
+            <li><a href="/html/corses.html">الدورات</a></li>
+            <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+            <li><a href="/html/project.html">المشاريع</a></li>
+            <li><a href="/html/info.html">عن المنصة</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+        </div>
+    </nav>
+</header>
+    <div class="container">
+        <div class="header">
+            <h1>المتغيرات وأنواع البيانات في Python</h1>
+            <p>تعلم كيفية تخزين البيانات ومعالجتها باستخدام المتغيرات في بايثون</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>ما هي المتغيرات؟</h2>
+            <p>المتغيرات هي أماكن في الذاكرة نستخدمها لتخزين البيانات. في بايثون، يمكنك إنشاء متغير بمجرد تعيين قيمة له دون الحاجة إلى تحديد نوعه مسبقاً.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># إنشاء متغيرات</span><br>
+                name = <span class="code-string">"أحمد"</span>  <span class="code-comment"># نص</span><br>
+                age = 12      <span class="code-comment"># عدد صحيح</span><br>
+                height = 1.45 <span class="code-comment"># عدد عشري</span><br>
+                is_student = <span class="code-keyword">True</span> <span class="code-comment"># قيمة منطقية</span>
+            </div>
+            
+            <div class="note">
+                <h3>قواعد تسمية المتغيرات:</h3>
+                <ul>
+                    <li>يجب أن يبدأ بحرف أو underscore _</li>
+                    <li>يمكن أن يحتوي على أرقام لكن ليس في البداية</li>
+                    <li>لا يمكن استخدام كلمات محجوزة مثل if, for, while</li>
+                    <li>بايثون حساسة لحالة الأحرف (name ≠ Name)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>أنواع البيانات الأساسية</h2>
+            
+            <div class="type-card">
+                <div class="type-title">
+                    <i class="fas fa-hashtag type-icon"></i>
+                    <span>الأعداد الصحيحة (int)</span>
+                </div>
+                <p>تستخدم لتخزين الأعداد الصحيحة بدون كسور.</p>
+                <div class="code-block">
+                    age = 15<br>
+                    year = 2023<br>
+                    temperature = -5
+                </div>
+            </div>
+            
+            <div class="type-card">
+                <div class="type-title">
+                    <i class="fas fa-divide type-icon"></i>
+                    <span>الأعداد العشرية (float)</span>
+                </div>
+                <p>تستخدم لتخزين الأعداد التي تحتوي على كسور.</p>
+                <div class="code-block">
+                    pi = 3.14159<br>
+                    height = 1.75<br>
+                    weight = 45.5
+                </div>
+            </div>
+            
+            <div class="type-card">
+                <div class="type-title">
+                    <i class="fas fa-quote-right type-icon"></i>
+                    <span>النصوص (str)</span>
+                </div>
+                <p>تستخدم لتخزين النصوص والجمل، وتوضع بين علامتي تنصيص "" أو ''.</p>
+                <div class="code-block">
+                    name = <span class="code-string">"أحمد"</span><br>
+                    message = <span class="code-string">'مرحباً بالعالم!'</span><br>
+                    address = <span class="code-string">"شارع النخيل، الرياض"</span>
+                </div>
+            </div>
+            
+            <div class="type-card">
+                <div class="type-title">
+                    <i class="fas fa-check-circle type-icon"></i>
+                    <span>القيم المنطقية (bool)</span>
+                </div>
+                <p>تأخذ إحدى قيمتين فقط: True أو False (الحرف الأول كبير).</p>
+                <div class="code-block">
+                    is_student = <span class="code-keyword">True</span><br>
+                    is_raining = <span class="code-keyword">False</span><br>
+                    has_permission = <span class="code-keyword">True</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>كيف نعرف نوع المتغير؟</h2>
+            <p>يمكن استخدام الدالة <code>type()</code> لمعرفة نوع أي متغير.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># التحقق من أنواع المتغيرات</span><br>
+                print(<span class="code-function">type</span>(<span class="code-string">"Hello"</span>))  <span class="code-comment"># &lt;class 'str'&gt;</span><br>
+                print(<span class="code-function">type</span>(42))       <span class="code-comment"># &lt;class 'int'&gt;</span><br>
+                print(<span class="code-function">type</span>(3.14))     <span class="code-comment"># &lt;class 'float'&gt;</span><br>
+                print(<span class="code-function">type</span>(<span class="code-keyword">True</span>))   <span class="code-comment"># &lt;class 'bool'&gt;</span>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>تحويل أنواع البيانات</h2>
+            <p>يمكننا تحويل أنواع البيانات باستخدام دوال مثل <code>int()</code>, <code>float()</code>, <code>str()</code>.</p>
+            
+            <div class="code-block">
+                <span class="code-comment"># تحويل النصوص إلى أعداد</span><br>
+                age = <span class="code-string">"15"</span><br>
+                age_num = <span class="code-function">int</span>(age)  <span class="code-comment"># نص إلى عدد صحيح</span><br>
+                <br>
+                <span class="code-comment"># تحويل الأعداد إلى نصوص</span><br>
+                price = 99<br>
+                price_str = <span class="code-function">str</span>(price)  <span class="code-comment"># عدد إلى نص</span><br>
+                <br>
+                <span class="code-comment"># تحويل القيم المنطقية</span><br>
+                is_valid = <span class="code-string">"True"</span><br>
+                is_valid_bool = is_valid == <span class="code-string">"True"</span>  <span class="code-comment"># نص إلى قيمة منطقية</span>
+            </div>
+            
+            <div class="note">
+                <h3>احذر من الأخطاء الشائعة:</h3>
+                <p>لا يمكن تحويل أي نص إلى عدد. يجب أن يحتوي النص على أرقام فقط:</p>
+                <div class="code-block">
+                    <span class="code-comment"># هذا سيتسبب في خطأ</span><br>
+                    <span class="code-function">int</span>(<span class="code-string">"عشرة"</span>)  <span class="code-comment"># ValueError</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="try-section">
+            <h2>جرب بنفسك!</h2>
+            <p>عدل الكود التالي ثم اضغط على "تشغيل" لترى النتيجة:</p>
+            
+            <div class="code-block" id="editableCode" contenteditable="true">
+                <span class="code-comment"># جرب إنشاء متغيرات مختلفة</span><br>
+                name = <span class="code-string">"أكتب اسمك هنا"</span><br>
+                age = 0  <span class="code-comment"># غير القيمة إلى عمرك</span><br>
+                height = 0.0  <span class="code-comment"># غير القيمة إلى طولك</span><br>
+                <br>
+                <span class="code-comment"># طباعة المعلومات</span><br>
+                print(<span class="code-string">"الاسم:"</span>, name)<br>
+                print(<span class="code-string">"العمر:"</span>, age)<br>
+                print(<span class="code-string">"الطول:"</span>, height, <span class="code-string">"متر"</span>)
+            </div>
+            
+            <button class="try-btn" onclick="runCode()">تشغيل الكود</button>
+            
+            <div id="output" style="margin-top: 20px; padding: 15px; background-color: white; border-radius: 5px; display: none;">
+                <h3>النتيجة:</h3>
+                <div id="outputContent"></div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>تحدي المتغيرات!</h2>
+            <p>حاول حل التمارين التالية:</p>
+            
+            <ol>
+                <li>أنشئ متغيرين لتخزين طولك ووزنك، ثم احسب مؤشر كتلة الجسم (الوزن ÷ (الطول × الطول))</li>
+                <li>حول العمر من نص "15" إلى عدد صحيح ثم أضف له 5 سنوات</li>
+                <li>أنشئ متغيرين للاسم الأول والاسم الأخير ثم اطبعهما معاً في جملة واحدة</li>
+            </ol>
+            
+            <div class="note">
+                <h3>الحلول المقترحة:</h3>
+                <div class="code-block">
+                    <span class="code-comment"># التمرين 1: حساب مؤشر كتلة الجسم</span><br>
+                    height = 1.65<br>
+                    weight = 55<br>
+                    bmi = weight / (height ** 2)<br>
+                    print(<span class="code-string">"مؤشر كتلة الجسم هو:"</span>, bmi)<br>
+                    <br>
+                    <span class="code-comment"># التمرين 2: تحويل العمر</span><br>
+                    age_str = <span class="code-string">"15"</span><br>
+                    age = <span class="code-function">int</span>(age_str) + 5<br>
+                    print(<span class="code-string">"العمر بعد 5 سنوات:"</span>, age)<br>
+                    <br>
+                    <span class="code-comment"># التمرين 3: دمج الأسماء</span><br>
+                    first_name = <span class="code-string">"أحمد"</span><br>
+                    last_name = <span class="code-string">"محمد"</span><br>
+                    print(<span class="code-string">"الاسم الكامل:"</span>, first_name + <span class="code-string">" "</span> + last_name)
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Code Academy - جميع الحقوق محفوظة</p>
+        <p><a href="cond_python.html" style="color: var(--secondary-color);">الانتقال إلى درس الجملةالشرطية →</a></p>
+        <p><a href="ex1_python.html" style="color: var(--secondary-color);">العودة إلى درس كتابة أول برنامج →</a></p>
+    </footer>
+    
+    <script>
+        function runCode() {
+            const outputDiv = document.getElementById('output');
+            const outputContent = document.getElementById('outputContent');
+            
+            // محاكاة تشغيل الكود (في الواقع سيتم الاتصال بمحرر حقيقي)
+            outputContent.innerHTML = `
+                الاسم: أكتب اسمك هنا<br>
+                العمر: 0<br>
+                الطول: 0.0 متر
+            `;
+            outputDiv.style.display = 'block';
+            
+            // تمرير الكود إلى وحدة التحكم (لأغراض التعلم فقط)
+            console.log("الكود الذي كتبته:", document.getElementById('editableCode').innerText);
+        }
+        
+        // إضافة تأثيرات للتعليمات البرمجية القابلة للتعديل
+        document.getElementById('editableCode').addEventListener('focus', function() {
+            this.style.backgroundColor = '#4A5568';
+            this.style.boxShadow = '0 0 0 2px ' + getComputedStyle(document.documentElement).getPropertyValue('--secondary-color');
+        });
+        
+        document.getElementById('editableCode').addEventListener('blur', function() {
+            this.style.backgroundColor = '#2D3748';
+            this.style.boxShadow = 'none';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي الخوارزميات - Code Academy</title>
+    <style>
+             /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .game-panel {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .challenge-container {
+            margin-bottom: 25px;
+        }
+        
+        .challenge-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .challenge-title i {
+            color: var(--accent-color);
+        }
+        
+        .challenge-description {
+            background-color: #F7FAFC;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-right: 3px solid var(--accent-color);
+        }
+        
+        .code-editor {
+            width: 100%;
+            min-height: 150px;
+            background-color: #2D3748;
+            color: white;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background-color: #CBD5E0;
+            cursor: not-allowed;
+        }
+        
+        .test-cases {
+            margin-top: 25px;
+        }
+        
+        .test-case {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: white;
+            border: 1px solid #E2E8F0;
+        }
+        
+        .test-case-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .test-case-success {
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .test-case-fail {
+            border-left: 4px solid var(--error-color);
+        }
+        
+        .test-case i {
+            margin-left: 5px;
+        }
+        
+        .fa-check {
+            color: var(--success-color);
+        }
+        
+        .fa-times {
+            color: var(--error-color);
+        }
+        
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .level-indicator {
+            background-color: var(--light-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .score-container {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .score-box {
+            background-color: var(--light-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .feedback-success {
+            background-color: rgba(72, 187, 120, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            display: block;
+        }
+        
+        .feedback-error {
+            background-color: rgba(245, 101, 101, 0.1);
+            border: 1px solid var(--error-color);
+            color: var(--error-color);
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .game-panel {
+                padding: 20px;
+            }
+            
+            .progress-container {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .score-container {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>Code Academy</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="/html/home.html">الرئيسية</a></li>
+            <li><a href="/html/corses.html">الدورات</a></li>
+            <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+            <li><a href="/html/project.html">المشاريع</a></li>
+            <li><a href="/html/info.html">عن المنصة</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+        </div>
+    </nav>
+</header>
+        
+        <div class="progress-container">
+            <div class="level-indicator">المستوى: <span id="level">1</span></div>
+            <div class="score-container">
+                <div class="score-box">النقاط: <span id="score">0</span></div>
+                <div class="score-box">أعلى نتيجة: <span id="high-score">0</span></div>
+            </div>
+        </div>
+        
+        <div class="game-panel">
+            <div class="challenge-container">
+                <h2 class="challenge-title"><i class="fas fa-puzzle-piece"></i> التحدي الحالي</h2>
+                <div class="challenge-description" id="challenge-description">
+                    اكتب دالة تأخذ عددًا صحيحًا وتعيد مجموع جميع الأعداد من 1 إلى هذا العدد.
+                </div>
+                
+                <h3 class="challenge-title"><i class="fas fa-code"></i> الحل</h3>
+                <textarea class="code-editor" id="code-editor">function sumUpTo(n) {
+    // اكتب كودك هنا
+    return 0;
+}</textarea>
+                
+                <button class="btn" id="submit-btn">تحقق من الحل</button>
+                <button class="btn" id="next-btn" disabled>التحدي التالي</button>
+                
+                <div class="feedback" id="feedback"></div>
+            </div>
+            
+            <div class="test-cases">
+                <h3 class="challenge-title"><i class="fas fa-vial"></i> اختبارات الحالة</h3>
+                <div class="test-case" id="test-case-1">
+                    <div class="test-case-title"><i class="fas fa-circle"></i> الحالة 1: sumUpTo(5)</div>
+                    <div class="test-result">متوقع: 15 | الناتج: <span id="result-1">-</span></div>
+                </div>
+                
+                <div class="test-case" id="test-case-2">
+                    <div class="test-case-title"><i class="fas fa-circle"></i> الحالة 2: sumUpTo(10)</div>
+                    <div class="test-result">متوقع: 55 | الناتج: <span id="result-2">-</span></div>
+                </div>
+                
+                <div class="test-case" id="test-case-3">
+                    <div class="test-case-title"><i class="fas fa-circle"></i> الحالة 3: sumUpTo(100)</div>
+                    <div class="test-result">متوقع: 5050 | الناتج: <span id="result-3">-</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر الصفحة
+        const codeEditor = document.getElementById('code-editor');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const feedback = document.getElementById('feedback');
+        const levelElement = document.getElementById('level');
+        const scoreElement = document.getElementById('score');
+        const highScoreElement = document.getElementById('high-score');
+        
+        // بيانات اللعبة
+        let currentLevel = 1;
+        let score = 0;
+        let highScore = localStorage.getItem('algoHighScore') || 0;
+        highScoreElement.textContent = highScore;
+        
+        // تحديات الخوارزميات
+        const challenges = [
+            {
+                description: "اكتب دالة تأخذ عددًا صحيحًا وتعيد مجموع جميع الأعداد من 1 إلى هذا العدد.",
+                code: `function sumUpTo(n) {
+    // اكتب كودك هنا
+    return 0;
+}`,
+                testCases: [
+                    { input: 5, expected: 15 },
+                    { input: 10, expected: 55 },
+                    { input: 100, expected: 5050 }
+                ],
+                //الحلللل
+                solution: `function sumUpTo(n) {
+    let sum = 0;
+    for (let i = 1; i <= n; i++) {
+        sum += i;
+    }
+    return sum;
+}`
+            },
+            {
+                description: "اكتب دالة للتحقق مما إذا كان النص المعطى متناظرًا (يقرأ بنفس الطريقة من الجهتين).",
+                code: `function isPalindrome(str) {
+    // اكتب كودك هنا
+    return false;
+}`,
+                testCases: [
+                    { input: "madam", expected: true },
+                    { input: "hello", expected: false },
+                    { input: "racecar", expected: true }
+                ],
+                solution: `function isPalindrome(str) {
+    const reversed = str.split('').reverse().join('');
+    return str === reversed;
+}`
+            },
+            {
+                description: "اكتب دالة تحسب عدد الكلمات في جملة معطاة.",
+                code: `function countWords(sentence) {
+    // اكتب كودك هنا
+    return 0;
+}`,
+                testCases: [
+                    { input: "Hello world", expected: 2 },
+                    { input: "  JavaScript is  awesome  ", expected: 3 },
+                    { input: "", expected: 0 }
+                ],
+                solution: `function countWords(sentence) {
+    if (!sentence.trim()) return 0;
+    return sentence.trim().split(/\\s+/).length;
+}`
+            }
+        ];
+        
+        // تحميل التحدي الحالي
+        function loadChallenge(level) {
+            const challenge = challenges[level - 1];
+            document.getElementById('challenge-description').textContent = challenge.description;
+            codeEditor.value = challenge.code;
+            
+            // إعادة تعيين واجهة الاختبارات
+            document.querySelectorAll('.test-case').forEach((testCase, index) => {
+                testCase.className = 'test-case';
+                testCase.querySelector('.test-result span').textContent = '-';
+                testCase.querySelector('.fa-circle').className = 'fas fa-circle';
+                
+                const test = challenge.testCases[index];
+                testCase.querySelector('.test-result').innerHTML = 
+                    `متوقع: ${test.expected} | الناتج: <span id="result-${index + 1}">-</span>`;
+            });
+            
+            feedback.className = 'feedback';
+            feedback.style.display = 'none';
+            nextBtn.disabled = true;
+            levelElement.textContent = level;
+        }
+        
+        // التحقق من الحل
+        function checkSolution() {
+            const challenge = challenges[currentLevel - 1];
+            const userCode = codeEditor.value;
+            
+            try {
+                // تنفيذ كود المستخدم
+                eval(userCode);
+                
+                let allTestsPassed = true;
+                
+                // اختبار كل حالة
+                challenge.testCases.forEach((testCase, index) => {
+                    const funcName = userCode.match(/function (\w+)/)[1];
+                    const result = window[funcName](testCase.input);
+                    const testCaseElement = document.getElementById(`test-case-${index + 1}`);
+                    const resultElement = document.getElementById(`result-${index + 1}`);
+                    
+                    resultElement.textContent = result;
+                    
+                    if (result === testCase.expected) {
+                        testCaseElement.classList.add('test-case-success');
+                        testCaseElement.querySelector('.fa-circle').className = 'fas fa-check';
+                    } else {
+                        testCaseElement.classList.add('test-case-fail');
+                        testCaseElement.querySelector('.fa-circle').className = 'fas fa-times';
+                        allTestsPassed = false;
+                    }
+                });
+                
+                if (allTestsPassed) {
+                    // حساب النقاط
+                    score += currentLevel * 10;
+                    scoreElement.textContent = score;
+                    
+                    if (score > highScore) {
+                        highScore = score;
+                        highScoreElement.textContent = highScore;
+                        localStorage.setItem('algoHighScore', highScore);
+                    }
+                    
+                    feedback.textContent = 'إجابة صحيحة! أحسنت!';
+                    feedback.className = 'feedback feedback-success';
+                    feedback.style.display = 'block';
+                    
+                    nextBtn.disabled = false;
+                } else {
+                    feedback.textContent = 'بعض الاختبارات لم تمر. راجع حلك وحاول مرة أخرى.';
+                    feedback.className = 'feedback feedback-error';
+                    feedback.style.display = 'block';
+                }
+            } catch (error) {
+                feedback.textContent = `حدث خطأ: ${error.message}`;
+                feedback.className = 'feedback feedback-error';
+                feedback.style.display = 'block';
+            }
+        }
+        
+        // التحدي التالي
+        function nextChallenge() {
+            if (currentLevel < challenges.length) {
+                currentLevel++;
+                loadChallenge(currentLevel);
+            } else {
+                feedback.textContent = 'تهانينا! لقد أكملت جميع التحديات!';
+                feedback.className = 'feedback feedback-success';
+                feedback.style.display = 'block';
+                nextBtn.disabled = true;
+            }
+        }
+        
+        // أحداث الأزرار
+        submitBtn.addEventListener('click', checkSolution);
+        nextBtn.addEventListener('click', nextChallenge);
+        
+        // بدء اللعبة بأول تحدي
+        loadChallenge(currentLevel);
+    </script>
+</body>
+</html>

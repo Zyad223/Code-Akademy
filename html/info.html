@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن المنصة - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        
+        /* محتوى الصفحة */
+        .about-page {
+            padding: 50px 5%;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .page-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #718096;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* أقسام الصفحة */
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        
+        .about-section.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-content {
+            flex: 1;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .section-text {
+            color: #718096;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(108, 77, 246, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .feature-desc {
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        /* فريق العمل */
+        .team-section {
+            margin: 80px 0;
+            text-align: center;
+        }
+        
+        .team-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--light-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .member-name {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .member-role {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .member-bio {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* إحصائيات */
+        .stats-section {
+            background-color: var(--primary-color);
+            padding: 80px 5%;
+            border-radius: 15px;
+            margin: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-title {
+            font-size: 2rem;
+            margin-bottom: 50px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat-item {
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+        }
+        
+        /* التذييل */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 5% 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #CBD5E0;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .footer-social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            
+            .nav-links {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px 15px;
+            }
+            
+            .user-menu {
+                margin-top: 15px;
+            }
+            
+            .about-section {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .about-section.reverse {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>Code Academy</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="home.html">الرئيسية</a></li>
+                <li><a href="corses.html">الدورات</a></li>
+                <li><a href="game.html">الألعاب التعليمية</a></li>
+                <li><a href="project.html">المشاريع</a></li>
+                <li><a href="info.html">عن المنصة</a></li>
+            </ul>
+            
+            <div class="user-menu">
+                <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+            </div>
+        </nav>
+    </header>
+    
+    <!-- محتوى الصفحة -->
+    <main class="about-page">
+        <div class="page-header">
+            <h1 class="page-title">منصة Code Academy</h1>
+            <p class="page-subtitle">منصة تعليمية مبتكرة تهدف إلى تعليم البرمجة للأطفال واليافعين بطريقة تفاعلية ممتعة، نؤمن بأن كل طفل يمكنه أن يصبح مبرمجاً مبدعاً.</p>
+        </div>
+        
+        <!-- عن المنصة -->
+        <div class="about-section">
+            <div class="about-image">
+                <img src="/photo/info.jpg" alt="عن المنصة">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">قصتنا</h2>
+                <p class="section-text">بدأت Code Academy في عام 2020 كمبادرة من مجموعة من المطورين والمعلمين الذين يؤمنون بأهمية تعليم البرمجة للأطفال في سن مبكرة. لاحظنا الفجوة الكبيرة بين المناهج التعليمية التقليدية ومتطلبات سوق العمل المستقبلية.</p>
+                <p class="section-text">منذ انطلاقتنا، ساعدنا أكثر من 10,000 طالب على تعلم أساسيات البرمجة وتطوير مشاريعهم الأولى، ونفخر بأن العديد من طلابنا قد حققوا نجاحات مبهرة في مسابقات البرمجة المحلية والدولية.</p>
+            </div>
+        </div>
+        
+        <!-- رؤيتنا -->
+        <div class="about-section reverse">
+            <div class="about-image">
+                <img src="/photo/Our Future Vision.jpg" alt="رؤيتنا">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">رؤيتنا</h2>
+                <p class="section-text">نحن نطمح إلى إنشاء جيل جديد من المبدعين القادرين على استخدام التكنولوجيا لحل المشكلات وبناء المستقبل. نريد أن نجعل تعلم البرمجة متاحاً وممتعاً لكل طفل في العالم العربي.</p>
+                <p class="section-text">نسعى لأن تصبح Code Academy المنصة الرائدة في تعليم البرمجة للأطفال باللغة العربية، مع الحفاظ على أعلى معايير الجودة والتفاعلية في المحتوى التعليمي الذي نقدمه.</p>
+            </div>
+        </div>
+        
+        <!-- مميزات المنصة -->
+        <div class="about-content" style="text-align: center; margin-bottom: 30px;">
+            <h2 class="section-title">لماذا تختار Code Academy؟</h2>
+            <p class="section-text">نقدم تجربة تعليمية فريدة تجمع بين المتعة والفائدة، مصممة خصيصاً للأطفال واليافعين</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3 class="feature-title">تعلم من خلال اللعب</h3>
+                <p class="feature-desc">نستخدم الألعاب والتحديات التفاعلية لجعل تعلم البرمجة ممتعاً وغير ممل للأطفال.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="feature-title">مناهج متدرجة</h3>
+                <p class="feature-desc">مناهج مصممة بعناية تبدأ من الأساسيات وتتدرج حتى المشاريع المتقدمة.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3 class="feature-title">مدربون خبراء</h3>
+                <p class="feature-desc">فريق من المدربين المؤهلين ذوي الخبرة في تعليم البرمجة للأطفال.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="feature-title">مشاريع عملية</h3>
+                <p class="feature-desc">فرصة لبناء مشاريع حقيقية وتطبيق ما يتم تعلمه بشكل عملي.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="feature-title">مسابقات وجوائز</h3>
+                <p class="feature-desc">مسابقات دورية لتحفيز الطلاب وتقدير جهودهم وإبداعاتهم.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-child"></i>
+                </div>
+                <h3 class="feature-title">بيئة آمنة</h3>
+                <p class="feature-desc">بيئة تعليمية آمنة ومحكمة خالية من أي محتوى غير مناسب للأطفال.</p>
+            </div>
+        </div>
+        
+        <!-- فريق العمل -->
+        <div class="team-section">
+            <h2 class="team-title">فريق العمل</h2>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://i.imgur.com/JqYeYnR.png" alt="عضو الفريق" class="member-avatar">
+                    <h3 class="member-name">أحمد محمد</h3>
+                    <p class="member-role">المؤسس والرئيس التنفيذي</p>
+                    <p class="member-bio">مبرمج ومطور ويب بخبرة تزيد عن 10 سنوات، حاصل على جائزة أفضل معلم برمجة للأطفال عام 2019.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://i.imgur.com/7X9QY7r.jpg" alt="عضو الفريق" class="member-avatar">
+                    <h3 class="member-name">سارة أحمد</h3>
+                    <p class="member-role">مديرة التصميم التعليمي</p>
+                    <p class="member-bio">مصممة تعليمية متخصصة في تصميم المناهج التفاعلية للأطفال، عملت مع عدة منصات تعليمية مرموقة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-behance"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://i.imgur.com/6X9QY7r.jpg" alt="عضو الفريق" class="member-avatar">
+                    <h3 class="member-name">خالد وليد</h3>
+                    <p class="member-role">رئيس قسم التطوير</p>
+                    <p class="member-bio">خبير في تطوير تطبيقات تعليم الأطفال، قاد فريق تطوير العديد من الألعاب التعليمية الناجحة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://i.imgur.com/8Z3QY7r.jpg" alt="عضو الفريق" class="member-avatar">
+                    <h3 class="member-name">نورا سعيد</h3>
+                    <p class="member-role">مدربة برمجة رئيسية</p>
+                    <p class="member-bio">معلمة برمجة للأطفال منذ 8 سنوات، حاصلة على عدة شهادات في تعليم STEM للأطفال.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- إحصائيات -->
+        <div class="stats-section">
+            <h2 class="stats-title">أرقامنا تتحدث</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">طالب مسجل</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">ساعة تعليمية</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">مدرب محترف</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">1,200+</div>
+                    <div class="stat-label">مشروع طلابي</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- رسالة أخيرة -->
+        <div class="about-content" style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+            <h2 class="section-title">انضم إلى رحلتنا التعليمية</h2>
+            <p class="section-text">في Code Academy، نؤمن بأن كل طفل لديه القدرة على الإبداع والابتكار. مهمتنا هي توفير الأدوات والبيئة المناسبة لاكتشاف هذه المواهب وتنميتها. سواء كان طفلك مهتماً بتطوير الألعاب، تصميم المواقع، أو حتى الذكاء الاصطناعي، لدينا المسار التعليمي المناسب له.</p>
+            <button style="padding: 12px 30px; background-color: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; margin-top: 20px; cursor: pointer; transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='var(--secondary-color)'" onmouseout="this.style.backgroundColor='var(--primary-color)'">ابدأ الرحلة الآن</button>
+        </div>
+    </main>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Code Academy</h3>
+                <p>منصة تعليمية ممتعة لتعليم البرمجة للأطفال بطريقة تفاعلية وجذابة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="corses.html">الدورات</a></li>
+                    <li><a href="game.html"> الألعاب التعليمية</a></li>
+                    <li><a href="project.html">المشاريع</a></li>
+                    <li><a href="info.html">عن المنصة</a></li>
+                </ul>
+            </div>
+            
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@codeacademy.com</li>
+                    <li><i class="fas fa-phone"></i> +963 12 345 6789</li>
+                    <li><i class="fas fa-map-marker-alt"></i> دمشق, سوريا</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Code Academy. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>    
+    <script>
+        // كود جافاسكريبت للتفاعلات
+        document.querySelectorAll('.team-member').forEach(member => {
+            member.addEventListener('click', function() {
+                const memberName = this.querySelector('.member-name').textContent;
+                console.log(`عرض تفاصيل أكثر عن ${memberName}`);
+            });
+        });
+        
+        // تأثير التمرير للسطور
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.about-section, .feature-card, .team-member, .stat-item').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

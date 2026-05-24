@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+            --error-color: #FF6B6B;
+            --success-color: #48BB78;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, #F7FAFC, #EBF4FF);
+        }
+        
+        .register-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .register-form-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .register-form-box {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .register-image-container {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            display: none;
+        }
+        
+        .register-image {
+            max-width: 80%;
+            height: auto;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            margin-left: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            padding-right: 40px;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(108, 77, 246, 0.2);
+        }
+        
+        .input-group .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: #A0AEC0;
+        }
+        
+        .password-strength {
+            width: 100%;
+            height: 5px;
+            background-color: #E2E8F0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--error-color);
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        .password-hint {
+            font-size: 0.8rem;
+            color: #A0AEC0;
+            margin-top: 5px;
+        }
+        
+        .terms-conditions {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .terms-conditions input {
+            margin-left: 8px;
+            margin-top: 3px;
+        }
+        
+        .terms-conditions label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        
+        .terms-conditions a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .terms-conditions a:hover {
+            text-decoration: underline;
+        }
+        
+        .register-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .register-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 77, 246, 0.3);
+        }
+        
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 25px 0;
+            color: #A0AEC0;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background-color: #E2E8F0;
+        }
+        
+        .divider::before {
+            right: 0;
+        }
+        
+        .divider::after {
+            left: 0;
+        }
+        
+        .social-register {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #E2E8F0;
+            background-color: white;
+        }
+        
+        .social-register i {
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .social-register.google {
+            color: #DB4437;
+        }
+        
+        .social-register.google:hover {
+            background-color: #FEEAE8;
+        }
+        
+        .social-register.facebook {
+            color: #4267B2;
+        }
+        
+        .social-register.facebook:hover {
+            background-color: #E7F0FF;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-color);
+        }
+        
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .login-link a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: var(--success-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @media (min-width: 992px) {
+            .register-image-container {
+                display: flex;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .register-form-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-form-container">
+            <div class="register-form-box">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span class="logo-text">Code Academy</span>
+                </div>
+                
+                <h2>أنشئ حساباً جديداً</h2>
+                
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label for="fullname">الاسم الكامل</label>
+                        <input type="text" id="fullname" placeholder="أدخل اسمك الكامل" required>
+                        <i class="fas fa-user input-icon"></i>
+                        <div class="error-message" id="nameError">الاسم يجب أن يحتوي على حرفين على الأقل</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="example@email.com" required>
+                        <i class="fas fa-envelope input-icon"></i>
+                        <div class="error-message" id="emailError">البريد الإلكتروني غير صحيح</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" placeholder="********" required>
+                        <i class="fas fa-lock input-icon"></i>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="passwordStrength"></div>
+                        </div>
+                        <div class="password-hint">يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل</div>
+                        <div class="error-message" id="passwordError">كلمة المرور ضعيفة</div>
+                        <div class="success-message" id="passwordSuccess">كلمة المرور قوية</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="confirmPassword">تأكيد كلمة المرور</label>
+                        <input type="password" id="confirmPassword" placeholder="********" required>
+                        <i class="fas fa-lock input-icon"></i>
+                        <div class="error-message" id="confirmPasswordError">كلمتا المرور غير متطابقتين</div>
+                    </div>
+                    
+                    <div class="terms-conditions">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">أوافق على <a href="#">الشروط والأحكام</a> و <a href="#">سياسة الخصوصية</a></label>
+                    </div>
+                    
+                    <button type="submit" class="register-btn">إنشاء حساب</button>
+                    
+                    <div class="divider">أو</div>
+                    
+                    <button type="button" class="social-register google">
+                        <i class="fab fa-google"></i> التسجيل بواسطة Google
+                    </button>
+                    
+                    <button type="button" class="social-register facebook">
+                        <i class="fab fa-facebook-f"></i> التسجيل بواسطة Facebook
+                    </button>
+                </form>
+                
+                <p class="login-link">لديك حساب بالفعل؟ <a href="login.html">سجل الدخول الآن</a></p>
+            </div>
+        </div>
+        
+        <div class="register-image-container">
+            <img src="/photo/login.jpg" alt="أطفال يتعلمون البرمجة" class="register-image">
+        </div>
+    </div>
+
+    <script>
+        // التحقق من صحة النموذج
+        const registerForm = document.getElementById('registerForm');
+        const fullnameInput = document.getElementById('fullname');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const termsCheckbox = document.getElementById('terms');
+        
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const passwordSuccess = document.getElementById('passwordSuccess');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+        
+        const passwordStrengthBar = document.getElementById('passwordStrength');
+        
+        // تحقق من قوة كلمة المرور أثناء الكتابة
+        passwordInput.addEventListener('input', function() {
+            const password = passwordInput.value;
+            let strength = 0;
+            
+            // طول كلمة المرور
+            if (password.length >= 8) strength += 1;
+            if (password.length >= 12) strength += 1;
+            
+            // أحرف كبيرة وصغيرة
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 1;
+            
+            // أرقام
+            if (/\d/.test(password)) strength += 1;
+            
+            // أحرف خاصة
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 1;
+            
+            // تحديث شريط القوة
+            if (password.length === 0) {
+                passwordStrengthBar.style.width = '0%';
+                passwordStrengthBar.style.backgroundColor = 'var(--error-color)';
+                passwordError.style.display = 'none';
+                passwordSuccess.style.display = 'none';
+            } else if (strength <= 2) {
+                passwordStrengthBar.style.width = '30%';
+                passwordStrengthBar.style.backgroundColor = 'var(--error-color)';
+                passwordError.style.display = 'block';
+                passwordSuccess.style.display = 'none';
+            } else if (strength <= 4) {
+                passwordStrengthBar.style.width = '60%';
+                passwordStrengthBar.style.backgroundColor = 'var(--accent-color)';
+                passwordError.style.display = 'none';
+                passwordSuccess.style.display = 'none';
+            } else {
+                passwordStrengthBar.style.width = '100%';
+                passwordStrengthBar.style.backgroundColor = 'var(--success-color)';
+                passwordError.style.display = 'none';
+                passwordSuccess.style.display = 'block';
+            }
+        });
+        
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // التحقق من الاسم الكامل
+            if (fullnameInput.value.length < 2) {
+                nameError.style.display = 'block';
+                fullnameInput.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+                fullnameInput.style.borderColor = '#E2E8F0';
+            }
+            
+            // التحقق من البريد الإلكتروني
+            if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+                emailInput.style.borderColor = '#E2E8F0';
+            }
+            
+            // التحقق من كلمة المرور
+            if (passwordInput.value.length < 8) {
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+                passwordInput.style.borderColor = '#E2E8F0';
+            }
+            
+            // التحقق من تطابق كلمتي المرور
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                confirmPasswordError.style.display = 'block';
+                confirmPasswordInput.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            } else {
+                confirmPasswordError.style.display = 'none';
+                confirmPasswordInput.style.borderColor = '#E2E8F0';
+            }
+            
+            // التحقق من قبول الشروط
+            if (!termsCheckbox.checked) {
+                termsCheckbox.parentElement.style.color = 'var(--error-color)';
+                isValid = false;
+            } else {
+                termsCheckbox.parentElement.style.color = 'var(--text-color)';
+            }
+            
+            // إذا كان النموذج صحيحاً
+            if (isValid) {
+                // عرض رسالة تحميل
+                const registerBtn = registerForm.querySelector('.register-btn');
+                registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري إنشاء الحساب...';
+                registerBtn.disabled = true;
+                
+                // محاكاة عملية التسجيل
+                setTimeout(() => {
+                    // توجيه المستخدم إلى صفحة التحقق
+                    window.location.href = '/html/home.html';
+                }, 2000);
+            }
+        });
+        
+        // التسجيل بواسطة Google
+        document.querySelector('.social-register.google').addEventListener('click', function() {
+            alert('سيتم توجيهك إلى صفحة التسجيل بواسطة Google');
+        });
+        
+        // التسجيل بواسطة Facebook
+        document.querySelector('.social-register.facebook').addEventListener('click', function() {
+            alert('سيتم توجيهك إلى صفحة التسجيل بواسطة Facebook');
+        });
+    </script>
+</body>
+</html>

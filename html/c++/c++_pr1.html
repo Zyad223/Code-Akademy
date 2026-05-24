@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أول برنامج C++ - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .code-block {
+            background-color: #2D3748;
+            color: #F7FAFC;
+            border-radius: 5px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        
+        .code-comment {
+            color: #A0AEC0;
+            font-style: italic;
+        }
+        
+        .code-keyword {
+            color: #F687B3;
+            font-weight: bold;
+        }
+        
+        .code-string {
+            color: #68D391;
+        }
+        
+        .code-function {
+            color: #63B3ED;
+        }
+        
+        .code-number {
+            color: #F6AD55;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .note {
+            background-color: #E3F2FD;
+            border-right: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .try-section {
+            background-color: #F0FFF4;
+            border: 1px solid #C6F6D5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .try-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .try-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>Code Academy</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="/html/home.html">الرئيسية</a></li>
+                <li><a href="/html/corses.html">الدورات</a></li>
+                <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+                <li><a href="/html/project.html">المشاريع</a></li>
+                <li><a href="/html/info.html">عن المنصة</a></li>
+            </ul>
+            
+            <div class="user-menu">
+                <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="header">
+            <h1>كتابة أول برنامج بلغة C++</h1>
+            <p>تعلم كيفية كتابة وتشغيل أول برنامج لك بلغة C++ خطوة بخطوة</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>البرنامج الأول: "مرحباً بالعالم!"</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>افتح محرر الأكواد</h3>
+                    <p>ستحتاج إلى محرر أكواد مثل Visual Studio Code أو Code::Blocks لكتابة البرنامج.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>أنشئ ملفاً جديداً</h3>
+                    <p>أنشئ ملفاً جديداً واحفظه باسم <code>hello.cpp</code> (الامتداد .cpp مهم للغاية)</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>اكتب الكود التالي</h3>
+                    <div class="code-block">
+                        <span class="code-comment">// تضمين مكتبة الإدخال والإخراج</span><br>
+                        <span class="code-keyword">#include</span> &lt;iostream&gt;<br>
+                        <br>
+                        <span class="code-comment">// استخدام مساحة الأسماء القياسية</span><br>
+                        <span class="code-keyword">using namespace</span> std;<br>
+                        <br>
+                        <span class="code-comment">// الدالة الرئيسية التي يبدأ منها البرنامج</span><br>
+                        <span class="code-keyword">int</span> <span class="code-function">main</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// طباعة جملة "مرحباً بالعالم!"</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"مرحباً بالعالم!"</span> << endl;<br>
+                        <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// إرجاع القيمة 0 للإشارة إلى نجاح البرنامج</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-number">0</span>;<br>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>حفظ الملف وتشغيل البرنامج</h3>
+                    <p>احفظ الملف ثم افتح نافذة الأوامر (Terminal) واكتب:</p>
+                    <div class="code-block">
+                        g++ hello.cpp -o hello<br>
+                        ./hello
+                    </div>
+                    <p>سترى الناتج: <code>مرحباً بالعالم!</code></p>
+                </div>
+            </div>
+            
+            <div class="note">
+                <h3>ملاحظة مهمة</h3>
+                <p>إذا واجهتك أي مشكلة في التشغيل، تأكد من:</p>
+                <ul>
+                    <li>أنك قمت بتثبيت مترجم C++ مثل g++</li>
+                    <li>أنك تحفظ الملف بامتداد .cpp</li>
+                    <li>أنك تكتب الأوامر في المسار الصحيح للملف</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>شرح الكود بالتفصيل</h2>
+            
+            <div class="code-block">
+                <span class="code-keyword">#include</span> &lt;iostream&gt;
+            </div>
+            <p>هذا السطر يخبر الكمبيوتر أننا نريد استخدام مكتبة الإدخال والإخراج (iostream) التي تسمح لنا بطباعة النصوص على الشاشة.</p>
+            
+            <div class="code-block">
+                <span class="code-keyword">using namespace</span> std;
+            </div>
+            <p>هذا السطر يوفر علينا كتابة <code>std::</code> قبل كل أمر من مكتبة C++ القياسية.</p>
+            
+            <div class="code-block">
+                <span class="code-keyword">int</span> <span class="code-function">main</span>() {
+            </div>
+            <p>هذه بداية الدالة الرئيسية main() التي يعرفها الكمبيوتر كمكان بداية تنفيذ البرنامج.</p>
+            
+            <div class="code-block">
+                &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"مرحباً بالعالم!"</span> << endl;
+            </div>
+            <p><code>cout</code> تستخدم لطباعة النصوص على الشاشة، و <code>endl</code> تنقل المؤشر إلى سطر جديد.</p>
+            
+            <div class="code-block">
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-number">0</span>;
+            </div>
+            <p>هذا السطر يخبر الكمبيوتر أن البرنامج انتهى بنجاح (القيمة 0 تعني نجاح التنفيذ).</p>
+        </div>
+        
+        <div class="try-section">
+            <h2>جرب بنفسك!</h2>
+            <p>عدل الكود التالي ثم اضغط على "تشغيل" لترى النتيجة:</p>
+            
+            <div class="code-block" id="editableCode" contenteditable="true">
+                <span class="code-keyword">#include</span> &lt;iostream&gt;<br>
+                <span class="code-keyword">using namespace</span> std;<br>
+                <br>
+                <span class="code-keyword">int</span> <span class="code-function">main</span>() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;cout << <span class="code-string">"هذا أول برنامج لي!"</span> << endl;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-number">0</span>;<br>
+                }
+            </div>
+            
+            <button class="try-btn" onclick="runCode()">تشغيل الكود</button>
+            
+            <div id="output" style="margin-top: 20px; padding: 15px; background-color: white; border-radius: 5px; display: none;">
+                <h3>النتيجة:</h3>
+                <div id="outputContent"></div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>تحدي صغير!</h2>
+            <p>حاول تعديل البرنامج ليطبع الجمل التالية كل على سطر:</p>
+            <ol>
+                <li>اسمك</li>
+                <li>عمرك</li>
+                <li>المدرسة التي تدرس بها</li>
+            </ol>
+            
+            <div class="note">
+                <h3>نصيحة:</h3>
+                <p>يمكنك استخدام عدة أوامر <code>cout</code> أو استخدام <code>\n</code> لإنشاء سطر جديد، مثال:</p>
+                <div class="code-block">
+                    cout << <span class="code-string">"السطر الأول\nالسطر الثاني"</span> << endl;
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <p>© 2023 Code Academy - جميع الحقوق محفوظة</p>
+        <p><a href="c++_pr2.html" style="color: var(--accent-color);">الانتقال إلى درس المتغيرات وأنواع البيانات →</a></p>
+        <p><a href="c++_info.html" style="color: var(--accent-color);">العودة إلى درس عن c++  →</a></p>
+    
+    </footer>
+    
+    <script>
+        function runCode() {
+            const outputDiv = document.getElementById('output');
+            const outputContent = document.getElementById('outputContent');
+            
+            // محاكاة تشغيل الكود (في الواقع سيتم الاتصال بمحرر حقيقي)
+            outputContent.innerHTML = "هذا أول برنامج لي!";
+            outputDiv.style.display = 'block';
+            
+            // تمرير الكود إلى وحدة التحكم (لأغراض التعلم فقط)
+            console.log("الكود الذي كتبته:", document.getElementById('editableCode').innerText);
+        }
+        
+        // إضافة تأثيرات للتعليمات البرمجية القابلة للتعديل
+        document.getElementById('editableCode').addEventListener('focus', function() {
+            this.style.backgroundColor = '#4A5568';
+            this.style.boxShadow = '0 0 0 2px ' + getComputedStyle(document.documentElement).getPropertyValue('--accent-color');
+        });
+        
+        document.getElementById('editableCode').addEventListener('blur', function() {
+            this.style.backgroundColor = '#2D3748';
+            this.style.boxShadow = 'none';
+        });
+    </script>
+</body>
+</html>

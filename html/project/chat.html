@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روبوت المحادثة البسيط - Code Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            margin-left: 10px;
+        }
+        .chat-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+        }
+        
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+        
+        .bot-message {
+            background-color: #e3f2fd;
+            border-top-right-radius: 0;
+            margin-right: auto;
+        }
+        
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            border-top-left-radius: 0;
+            margin-left: auto;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .chat-input button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            margin-right: 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .chat-input button:hover {
+            background-color: #2a5f8a;
+        }
+        
+        .code-container {
+            background-color: #2D3748;
+            color: #F7FAFC;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 40px;
+            overflow-x: auto;
+        }
+        
+        .code-block {
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+        }
+        
+        .code-comment {
+            color: #A0AEC0;
+            font-style: italic;
+        }
+        
+        .code-keyword {
+            color: #F687B3;
+            font-weight: bold;
+        }
+        
+        .code-string {
+            color: #68D391;
+        }
+        
+        .code-function {
+            color: #63B3ED;
+        }
+        
+        .explanation {
+            background-color: #E3F2FD;
+            border-right: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>Code Academy</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="/html/home.html">الرئيسية</a></li>
+            <li><a href="/html/corses.html">الدورات</a></li>
+            <li><a href="/html/game.html">الألعاب التعليمية</a></li>
+            <li><a href="/html/project.html">المشاريع</a></li>
+            <li><a href="/html/info.html">عن المنصة</a></li>
+        </ul>
+        
+        <div class="user-menu">
+            <img src="/photo/" alt="صورة المستخدم" class="user-avatar">
+        </div>
+    </nav>
+</header>
+    <div class="container">
+        <div class="header">
+            <h1>روبوت محادثة بسيط بلغة Python</h1>
+            <p>تعلم كيفية بناء روبوت محادثة أساسي باستخدام لغة Python</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-header">
+                روبوت المحادثة
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    مرحباً! أنا روبوت المحادثة البسيط. كيف يمكنني مساعدتك اليوم؟
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+                <button id="sendButton"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        
+        <div class="code-container">
+            <h2 style="color: white;">كود روبوت المحادثة</h2>
+            <div class="code-block">
+                <span class="code-comment"># تعريف ردود الروبوت</span><br>
+                responses = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"مرحبا"</span>: <span class="code-string">"مرحباً بك! كيف يمكنني مساعدتك؟"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"كيف حالك"</span>: <span class="code-string">"أنا بخير، شكراً لسؤالك! كيف حالك أنت؟"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"ما اسمك"</span>: <span class="code-string">"أنا روبوت المحادثة البسيط. يمكنك تسميتي كما تريد!"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"باي"</span>: <span class="code-string">"وداعاً! كان حديثاً ممتعاً. أراك لاحقاً!"</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"default"</span>: <span class="code-string">"آسف، لم أفهم ما تقصد. يمكنك إعادة صياغة سؤالك؟"</span><br>
+                }<br>
+                <br>
+                <span class="code-comment"># دالة للرد على المستخدم</span><br>
+                <span class="code-keyword">def</span> <span class="code-function">get_response</span>(user_input):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> key <span class="code-keyword">in</span> responses:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> key <span class="code-keyword">in</span> user_input.lower():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> responses[key]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> responses[<span class="code-string">"default"</span>]<br>
+                <br>
+                <span class="code-comment"># دالة رئيسية لتشغيل الروبوت</span><br>
+                <span class="code-keyword">def</span> <span class="code-function">chatbot</span>():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"روبوت: مرحباً! أنا روبوت المحادثة البسيط. اكتب 'باي' لإنهاء المحادثة."</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> <span class="code-keyword">True</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;user_input = input(<span class="code-string">"أنت: "</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> user_input.lower() == <span class="code-string">'باي'</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"روبوت: وداعاً! أراك لاحقاً."</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">break</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;response = get_response(user_input)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"روبوت:"</span>, response)<br>
+                <br>
+                <span class="code-comment"># تشغيل الروبوت</span><br>
+                <span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;chatbot()
+            </div>
+        </div>
+        
+        <div class="explanation">
+            <h2>شرح الكود:</h2>
+            <ol>
+                <li><strong>القاموس responses</strong>: يحتوي على الردود المحددة مسبقاً للروبوت مع الكلمات المفتاحية التي ستستدعي كل رد.</li>
+                <li><strong>دالة get_response</strong>: تبحث في مدخلات المستخدم عن أي كلمة مفتاحية وتعيد الرد المناسب.</li>
+                <li><strong>دالة chatbot</strong>: الدالة الرئيسية التي تدير حلقة المحادثة وتتلقى مدخلات المستخدم.</li>
+                <li><strong>الحلقة while</strong>: تستمر في طلب مدخلات المستخدم والرد عليها حتى يكتب المستخدم "باي".</li>
+            </ol>
+            <p>يمكنك تطوير هذا الروبوت بإضافة المزيد من الردود، أو استخدام مكتبات مثل NLTK لمعالجة اللغة الطبيعية، أو حتى ربطه بذكاء اصطناعي أكثر تطوراً.</p>
+        </div>
+    </div>
+    
+    <script>
+        // محاكاة روبوت المحادثة في واجهة المستخدم
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendButton = document.getElementById('sendButton');
+        
+        // ردود الروبوت (مشابهة لتلك في كود Python)
+        const responses = {
+            "مرحبا": "مرحباً بك! كيف يمكنني مساعدتك؟",
+            "كيف حالك": "أنا بخير، شكراً لسؤالك! كيف حالك أنت؟",
+            "ما اسمك": "أنا روبوت المحادثة البسيط. يمكنك تسميتي كما تريد!",
+            "باي": "وداعاً! كان حديثاً ممتعاً. أراك لاحقاً!",
+            "default": "آسف، لم أفهم ما تقصد. يمكنك إعادة صياغة سؤالك؟"
+        };
+        
+        // دالة للحصول على رد الروبوت
+        function getResponse(input) {
+            input = input.toLowerCase();
+            for (const key in responses) {
+                if (input.includes(key.toLowerCase())) {
+                    return responses[key];
+                }
+            }
+            return responses["default"];
+        }
+        
+        // إرسال رسالة عند النقر على الزر
+        sendButton.addEventListener('click', sendMessage);
+        
+        // إرسال رسالة عند الضغط على Enter
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (message === '') return;
+            
+            // عرض رسالة المستخدم
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user-message';
+            userMessage.textContent = message;
+            chatMessages.appendChild(userMessage);
+            
+            // مسح حقل الإدخال
+            userInput.value = '';
+            
+            // التمرير لأسفل لعرض الرسالة الجديدة
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // تأخير رد الروبوت لمحاكاة التفكير
+            setTimeout(() => {
+                const botResponse = getResponse(message);
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot-message';
+                botMessage.textContent = botResponse;
+                chatMessages.appendChild(botMessage);
+                
+                // التمرير لأسفل لعرض الرد
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // إنهاء المحادثة إذا قال المستخدم "باي"
+                if (message.toLowerCase().includes('باي')) {
+                    setTimeout(() => {
+                        const byeMessage = document.createElement('div');
+                        byeMessage.className = 'message bot-message';
+                        byeMessage.textContent = "انقر على زر إعادة التشغيل لبدء محادثة جديدة";
+                        chatMessages.appendChild(byeMessage);
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }, 500);
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
