@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جاري التحميل - Code Academy</title>
+    <style>
+        /* الألوان الرئيسية */
+        :root {
+            --primary-color: #6C4DF6;
+            --secondary-color: #8E7DFA;
+            --accent-color: #FFD166;
+            --text-color: #2D3748;
+            --light-color: #F7FAFC;
+            --dark-color: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #F7FAFC, #EBF4FF);
+            overflow: hidden;
+        }
+        
+        .loading-container {
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-left: 15px;
+        }
+        
+        .logo-text {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+        
+        .progress-container {
+            width: 100%;
+            background-color: #E2E8F0;
+            border-radius: 20px;
+            height: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .loading-percentage {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        .loading-message {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.2;
+            animation: float 15s infinite linear;
+        }
+        
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-color);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent-color);
+            border-radius: 20% 80% 80% 20% / 20% 20% 80% 80%;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        /* تأثيرات النص */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .logo, h1, p, .progress-container, .loading-percentage, .loading-message {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0;
+        }
+        
+        h1 { animation-delay: 0.2s; }
+        p { animation-delay: 0.4s; }
+        .progress-container { animation-delay: 0.6s; }
+        .loading-percentage { animation-delay: 0.8s; }
+        .loading-message { animation-delay: 1s; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="loading-container">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span class="logo-text">Code Academy</span>
+        </div>
+        
+        <h1>جاري تحميل المحتوى التعليمي</h1>
+        <p>نحن نجهز كل ما تحتاجه لبدء رحلة البرمجة الممتعة</p>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="loading-percentage" id="percentage">0%</div>
+        
+        <div class="loading-message" id="loadingMessage">جاري تحميل البيانات الأساسية...</div>
+    </div>
+
+    <script>
+        // محاكاة عملية التحميل
+        const progressBar = document.getElementById('progressBar');
+        const percentage = document.getElementById('percentage');
+        const loadingMessage = document.getElementById('loadingMessage');
+        
+        const messages = [
+            "جاري تحميل البيانات الأساسية...",
+            "تحميل واجهة المستخدم...",
+            "إعداد الدروس التفاعلية...",
+            "تحميل الألعاب التعليمية...",
+            "جاري التهيئة النهائية..."
+        ];
+        
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += Math.floor(Math.random() * 5) + 1;
+            
+            if (progress > 100) progress = 100;
+            
+            progressBar.style.width = progress + '%';
+            percentage.textContent = progress + '%';
+            
+            // تغيير الرسالة حسب مرحلة التحميل
+            if (progress < 20) {
+                loadingMessage.textContent = messages[0];
+            } else if (progress < 40) {
+                loadingMessage.textContent = messages[1];
+            } else if (progress < 60) {
+                loadingMessage.textContent = messages[2];
+            } else if (progress < 80) {
+                loadingMessage.textContent = messages[3];
+            } else {
+                loadingMessage.textContent = messages[4];
+            }
+            
+            // عندما يكتمل التحميل
+            if (progress === 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    window.location.href = "html/login.html"; // توجيه إلى الصفحة الرئيسية
+                }, 1000);
+            }
+        }, 200);
+        
+        // إضافة تأثيرات صوتية (اختياري)
+        document.addEventListener('click', function() {
+            const audio = new Audio('sounds/click.mp3');
+            audio.play();
+        });
+    </script>
+</body>
+</html>

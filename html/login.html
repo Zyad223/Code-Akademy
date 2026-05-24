@@ -126,7 +126,7 @@
         
         .input-group .input-icon {
             position: absolute;
-            left: 15px;
+            left: 45px;
             top: 40px;
             color: #A0AEC0;
         }
@@ -313,6 +313,7 @@
                         <label for="password">كلمة المرور</label>
                         <input type="password" id="password" placeholder="********" required>
                         <i class="fas fa-lock input-icon"></i>
+                        <i class="fas fa-eye toggle-password" id="togglePassword" style="position: absolute; left: 15px; top: 40px; cursor: pointer; color: #A0AEC0;"></i>
                         <div class="error-message" id="passwordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
                     </div>
                     
@@ -346,58 +347,80 @@
     </div>
 
     <script>
-        // التحقق من صحة النموذج
         const loginForm = document.getElementById('loginForm');
         const emailInput = document.getElementById('email');
         const passwordInput = document.getElementById('password');
         const emailError = document.getElementById('emailError');
         const passwordError = document.getElementById('passwordError');
-        
+        const togglePassword = document.getElementById('togglePassword');
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function showError(input, errorElement) {
+            errorElement.style.display = 'block';
+            input.style.borderColor = 'var(--error-color)';
+        }
+
+        function hideError(input, errorElement) {
+            errorElement.style.display = 'none';
+            input.style.borderColor = '#E2E8F0';
+        }
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        emailInput.addEventListener('input', function() {
+            if (validateEmail(this.value)) {
+                hideError(this, emailError);
+            }
+        });
+
+        passwordInput.addEventListener('input', function() {
+            if (this.value.length >= 8) {
+                hideError(this, passwordError);
+            }
+        });
+
         loginForm.addEventListener('submit', function(e) {
             e.preventDefault();
             let isValid = true;
-            
-            // التحقق من البريد الإلكتروني
-            if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
-                emailError.style.display = 'block';
-                emailInput.style.borderColor = 'var(--error-color)';
+
+            if (!validateEmail(emailInput.value)) {
+                showError(emailInput, emailError);
                 isValid = false;
             } else {
-                emailError.style.display = 'none';
-                emailInput.style.borderColor = '#E2E8F0';
+                hideError(emailInput, emailError);
             }
-            
-            // التحقق من كلمة المرور
+
             if (passwordInput.value.length < 8) {
-                passwordError.style.display = 'block';
-                passwordInput.style.borderColor = 'var(--error-color)';
+                showError(passwordInput, passwordError);
                 isValid = false;
             } else {
-                passwordError.style.display = 'none';
-                passwordInput.style.borderColor = '#E2E8F0';
+                hideError(passwordInput, passwordError);
             }
-            
-          
+
             if (isValid) {
-                // عرض رسالة تحميل
                 const loginBtn = loginForm.querySelector('.login-btn');
                 loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تسجيل الدخول...';
                 loginBtn.disabled = true;
-                
-                // محاكاة عملية تسجيل الدخول
+
                 setTimeout(() => {
-                    // توجيه المستخدم إلى الصفحة الرئيسية
                     window.location.href = 'home.html';
                 }, 2000);
             }
         });
-        
-        // تسجيل الدخول بواسطة Google
+
         document.querySelector('.social-login.google').addEventListener('click', function() {
             alert('سيتم توجيهك إلى صفحة تسجيل الدخول بواسطة Google');
         });
-        
-        // تسجيل الدخول بواسطة Facebook
+
         document.querySelector('.social-login.facebook').addEventListener('click', function() {
             alert('سيتم توجيهك إلى صفحة تسجيل الدخول بواسطة Facebook');
         });

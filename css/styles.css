@@ -1,0 +1,33 @@
+:root {
+    --primary-color: #6C4DF6;
+    --secondary-color: #8E7DFA;
+    --accent-color: #FFD166;
+    --text-color: #2D3748;
+    --light-color: #F7FAFC;
+    --dark-color: #1A202C;
+    --error-color: #FF6B6B;
+    --success-color: #48BB78;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--light-color);
+    color: var(--text-color);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
